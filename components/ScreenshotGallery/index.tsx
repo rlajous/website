@@ -63,6 +63,7 @@ export default function ScreenshotGallery({ groups, note }: ScreenshotGalleryPro
   const [index, setIndex] = useState<number | null>(null);
   const [zoomWidth, setZoomWidth] = useState<number | null>(null);
   const viewport = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
   const focus = useRef({ x: 0.5, y: 0.5 });
   const drag = useRef<{ x: number; y: number; left: number; top: number; moved: boolean } | null>(null);
 
@@ -124,7 +125,10 @@ export default function ScreenshotGallery({ groups, note }: ScreenshotGalleryPro
           <figure key={image.src} className={phone ? "w-40 shrink-0 snap-start md:w-48" : undefined}>
             <button
               type="button"
-              onClick={() => show(slides.findIndex((s) => s.src === image.src))}
+              onClick={(event) => {
+                opener.current = event.currentTarget;
+                show(slides.findIndex((s) => s.src === image.src));
+              }}
               aria-label={`Enlarge: ${image.caption}`}
               className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-border/60 ${FOCUS}`}
             >
@@ -158,6 +162,11 @@ export default function ScreenshotGallery({ groups, note }: ScreenshotGalleryPro
           {slide && index !== null && (
             <Dialog.Content
               aria-describedby={undefined}
+              // There is no Dialog.Trigger, so focus has to be returned to the thumbnail by hand.
+              onCloseAutoFocus={(event) => {
+                event.preventDefault();
+                opener.current?.focus();
+              }}
               className="fixed inset-0 z-50 flex flex-col text-white focus:outline-none"
               onKeyDown={(event) => {
                 if (event.key === "ArrowRight") show(index + 1);
