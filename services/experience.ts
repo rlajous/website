@@ -241,6 +241,11 @@ export const startups: Experience[] = [
       "Co-founded Ploti, a car-wrap advertising startup. Drivers earned money on their usual trips, and brands got reports with estimated impressions.",
     ogImage: "/assets/ploti/og.jpg",
     updated: "2026-12-08",
+    demos: [
+      { label: "Landing page", url: "https://ploti.navarrolajous.com" },
+      { label: "Brand dashboard", url: "https://ploti-empresas.navarrolajous.com" },
+      { label: "Driver app", url: "https://ploti-app.navarrolajous.com" },
+    ],
     highlights: [
       { value: "6", label: "Core team members" },
       { value: "3", label: "Developers I led" },
@@ -343,7 +348,7 @@ export const startups: Experience[] = [
         ],
       },
     ],
-    screenshotsNote: "Screenshots use demo data and fictional brands. Maps have no base layer.",
+    screenshotsNote: "Screenshots and demos use demo data and fictional brands. The demos have no backend.",
   },
 ];
 

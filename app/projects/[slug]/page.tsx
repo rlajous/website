@@ -12,6 +12,7 @@ import { SITE_URL } from "@/constants/routes";
 import JsonLd from "@/components/JsonLd";
 import { getProjectSchema } from "@/lib/schema";
 import { DISPLAY_NAME } from "@/constants/profile";
+import ScreenshotGallery from "@/components/ScreenshotGallery";
 
 /** Props for the project detail page, receiving the slug from the dynamic route. */
 interface ProjectPageProps {
@@ -289,6 +290,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             ))}
           </div>
         </div>
+
+        {project.gallery && (
+          <ScreenshotGallery groups={project.gallery} note={project.galleryNote} />
+        )}
 
         {/* Screenshots */}
         {project.screenshots && project.screenshots.length > 0 && (

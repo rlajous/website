@@ -4,6 +4,15 @@
  * Consumed by the projects pages, LLM text generation, and Schema.org scripts.
  */
 import { Project } from "@/domains/Project";
+import { startups } from "@/services/experience";
+
+const ploti = startups.find((startup) => startup.slug === "ploti");
+
+/** Ploti's screenshot group with the given title, shared with the experience page. */
+const plotiGallery = (title: string) => ploti?.screenshots?.filter((group) => group.title === title);
+
+const PLOTI_NOTE =
+  "Screenshots and demo use demo data and fictional brands. The demo has no backend.";
 
 /**
  * Personal hobby and side projects displayed on the Side Projects tab of `/projects`.
@@ -192,6 +201,81 @@ export const opensource: Project[] = [
  * a token market built as a take-home interview → containerisation experiments → Master's thesis.
  */
 export const earlyWork: Project[] = [
+  {
+    id: 101,
+    slug: "ploti-driver-app",
+    name: "Ploti Driver App",
+    company: "Ploti",
+    type: "early-work",
+    github: "",
+    website: "https://ploti-app.navarrolajous.com",
+    period: "2018-2019",
+    updated: "2026-12-08",
+    description:
+      "React Native app for drivers to sign up, share routes, and accept ad campaigns.",
+    detailedDescription:
+      "Led the team that built the driver app, the hardest part of Ploti to build.",
+    features: [
+      "Sign up with driver documents and vehicle details.",
+      "Record and share driving routes.",
+      "Browse campaigns, view details, and choose a wrap size.",
+      "Track kilometers driven and earnings.",
+    ],
+    technologies: ["React Native", "Expo", "React Navigation", "Redux", "JavaScript"],
+    banner: "/ploti/banner-app.jpg",
+    logos: ["/assets/companies/ploti.png"],
+    gallery: plotiGallery("Driver app"),
+    galleryNote: PLOTI_NOTE,
+  },
+  {
+    id: 102,
+    slug: "ploti-brand-dashboard",
+    name: "Ploti Brand Dashboard",
+    company: "Ploti",
+    type: "early-work",
+    github: "",
+    website: "https://ploti-empresas.navarrolajous.com",
+    period: "2018-2019",
+    updated: "2026-12-08",
+    description:
+      "React dashboard for brands to track their campaigns.",
+    detailedDescription:
+      "Wrote most of the dashboard, including campaign totals, vehicle lists, route maps, and heat maps on Mapbox GL.",
+    features: [
+      "View kilometers driven and estimated impressions by campaign.",
+      "View the vehicles in each campaign.",
+      "Explore campaign routes and heat maps.",
+    ],
+    technologies: ["React", "Redux", "Material UI", "Mapbox GL", "Chart.js", "D3", "i18next"],
+    banner: "/ploti/banner-backoffice.jpg",
+    logos: ["/assets/companies/ploti.png"],
+    gallery: plotiGallery("Brand dashboard"),
+    galleryNote: PLOTI_NOTE,
+  },
+  {
+    id: 103,
+    slug: "ploti-landing",
+    name: "Ploti Landing Page",
+    company: "Ploti",
+    type: "early-work",
+    github: "",
+    website: "https://ploti.navarrolajous.com",
+    period: "2018-2019",
+    updated: "2026-12-08",
+    description:
+      "Public site with separate pages for drivers and brands.",
+    detailedDescription:
+      "Led the team that built Ploti's public site. Deployed on AWS with S3 and CloudFront.",
+    features: [
+      "Sign up as a driver.",
+      "Request a campaign quote as a brand.",
+    ],
+    technologies: ["React", "React Router", "Axios", "AWS S3", "CloudFront"],
+    banner: "/ploti/banner-landing.jpg",
+    logos: ["/assets/companies/ploti.png"],
+    gallery: plotiGallery("Landing page"),
+    galleryNote: PLOTI_NOTE,
+  },
   {
     id: 1,
     slug: "ymca-compiler",

@@ -100,6 +100,8 @@ export interface Experience {
   ogImage?: string;
   /** ISO date of the last content change, used for the sitemap. */
   updated?: string;
+  /** Live demos linked from the detail page. */
+  demos?: { label: string; url: string }[];
   /** Short headline figures shown under the page header. */
   highlights?: { value: string; label: string }[];
   /** Long-form story of the project, shown on the detail page. */

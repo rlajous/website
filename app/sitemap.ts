@@ -120,7 +120,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...earlyWork,
   ].map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
-    lastModified: lastModifiedFromPeriod(project.period),
+    lastModified: project.updated ? new Date(project.updated) : lastModifiedFromPeriod(project.period),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
