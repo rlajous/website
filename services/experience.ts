@@ -237,9 +237,14 @@ export const startups: Experience[] = [
       "GPS Technologies",
     ],
     summary:
-      "I co-founded Ploti (2018-2019), which paid drivers to wrap their cars with ads and gave brands impression reports. Story and screenshots.",
+      "I co-founded Ploti (2018-2019), which paid drivers to wrap their cars with ads and gave brands impression reports. Story, screenshots and demos.",
     ogImage: "/assets/ploti/og.jpg",
     updated: "2026-12-08",
+    demos: [
+      { label: "Landing page", url: "https://ploti.navarrolajous.com" },
+      { label: "Company backoffice", url: "https://ploti-empresas.navarrolajous.com" },
+      { label: "Driver app", url: "https://ploti-app.navarrolajous.com" },
+    ],
     highlights: [
       { value: "Founder", label: "I led product and engineering" },
       { value: "17 months", label: "From July 2018" },

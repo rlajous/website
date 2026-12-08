@@ -1,3 +1,5 @@
+import type { ScreenshotGroup } from "@/domains/Experience";
+
 /**
  * Represents a portfolio project (hobby project or open-source contribution).
  *
@@ -37,6 +39,12 @@ export interface Project {
   logos?: string[];
   /** Paths to screenshot images shown in the detail page gallery. */
   screenshots?: string[];
+  /** Grouped screenshots shown in the zoomable viewer. */
+  gallery?: ScreenshotGroup[];
+  /** Note shown below the {@link gallery}. */
+  galleryNote?: string;
+  /** ISO date of the last content change, used for the sitemap. */
+  updated?: string;
   /** Key features highlighted on the detail page. */
   features?: string[];
   /** Technical challenges described on the detail page. */

@@ -4,6 +4,15 @@
  * Consumed by the projects pages, LLM text generation, and Schema.org scripts.
  */
 import { Project } from "@/domains/Project";
+import { startups } from "@/services/experience";
+
+const ploti = startups.find((startup) => startup.slug === "ploti");
+
+/** Ploti's screenshot group with the given title, shared with the experience page. */
+const plotiGallery = (title: string) => ploti?.screenshots?.filter((group) => group.title === title);
+
+const PLOTI_NOTE =
+  "Screenshots and demo run the original code with demo data and fictional brands. There is no backend behind them.";
 
 /**
  * Personal hobby and side projects displayed on the Side Projects tab of `/projects`.
@@ -192,6 +201,82 @@ export const opensource: Project[] = [
  * a token market built as a take-home interview → containerisation experiments → Master's thesis.
  */
 export const earlyWork: Project[] = [
+  {
+    id: 101,
+    slug: "ploti-driver-app",
+    name: "Ploti Driver App",
+    company: "Ploti",
+    type: "early-work",
+    github: "",
+    website: "https://ploti-app.navarrolajous.com",
+    period: "2018 - 2019",
+    updated: "2026-12-08",
+    description:
+      "Mobile app where drivers signed up, shared their route and picked a campaign to wrap their car for.",
+    detailedDescription:
+      "The driver side of Ploti, a startup that paid drivers to wrap their cars with ads. Built in React Native by the team I led. The demo is a web build of the app, hosted on S3 and CloudFront.",
+    features: [
+      "Sign up with driver documents and vehicle details.",
+      "Route recording used to match a driver with campaigns.",
+      "Campaign list, detail and choice of wrap size.",
+      "Kilometres driven and money earned.",
+    ],
+    technologies: ["React Native", "Expo", "React Navigation", "Redux", "JavaScript"],
+    banner: "/ploti/banner-app.jpg",
+    logos: ["/assets/companies/ploti.png"],
+    gallery: plotiGallery("Driver app"),
+    galleryNote: PLOTI_NOTE,
+  },
+  {
+    id: 102,
+    slug: "ploti-company-backoffice",
+    name: "Ploti Company Backoffice",
+    company: "Ploti",
+    type: "early-work",
+    github: "",
+    website: "https://ploti-empresas.navarrolajous.com",
+    period: "2018 - 2019",
+    updated: "2026-12-08",
+    description:
+      "Dashboard where brands followed their campaign: vehicles, kilometres, impressions, routes and heat maps.",
+    detailedDescription:
+      "The company side of Ploti, a startup that paid drivers to wrap their cars with ads. I wrote most of this backoffice. The demo runs without a backend and draws maps without their base layer, hosted on S3 and CloudFront.",
+    features: [
+      "Campaign totals for kilometres, impressions and cost.",
+      "Table of the vehicles in a campaign.",
+      "Heat map and route map of where the cars drove.",
+    ],
+    technologies: ["React", "Redux", "Material UI", "Mapbox GL", "Chart.js", "D3", "i18next"],
+    banner: "/ploti/banner-backoffice.jpg",
+    logos: ["/assets/companies/ploti.png"],
+    gallery: plotiGallery("Company backoffice"),
+    galleryNote: PLOTI_NOTE,
+  },
+  {
+    id: 103,
+    slug: "ploti-landing",
+    name: "Ploti Landing Page",
+    company: "Ploti",
+    type: "early-work",
+    github: "",
+    website: "https://ploti.navarrolajous.com",
+    period: "2018 - 2019",
+    updated: "2026-12-08",
+    description:
+      "Public site that explained Ploti to drivers and to companies, with sign up for both.",
+    detailedDescription:
+      "The public site of Ploti, a startup that paid drivers to wrap their cars with ads. Built by the team I led. In the demo the forms are disabled, and it is hosted on S3 and CloudFront.",
+    features: [
+      "Separate pages for drivers and for companies.",
+      "Driver registration form.",
+      "Campaign quote request for companies.",
+    ],
+    technologies: ["React", "React Router", "Axios", "AWS S3", "CloudFront"],
+    banner: "/ploti/banner-landing.jpg",
+    logos: ["/assets/companies/ploti.png"],
+    gallery: plotiGallery("Landing page"),
+    galleryNote: PLOTI_NOTE,
+  },
   {
     id: 1,
     slug: "ymca-compiler",

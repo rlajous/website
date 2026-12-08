@@ -201,6 +201,9 @@ export function generateLlmsFullTxt(): string {
     lines.push(`- **Period**: ${startup.period}`);
     if (startup.location) lines.push(`- **Location**: ${startup.location}`);
     lines.push(`- **Detail page**: [${SITE_URL}/experience/${startup.slug}](${SITE_URL}/experience/${startup.slug})`);
+    for (const demo of startup.demos ?? []) {
+      lines.push(`- **Demo**: [${demo.label}](${demo.url})`);
+    }
     lines.push("");
     if (startup.summary) lines.push(startup.summary, "");
     lines.push("**Responsibilities:**");

@@ -230,6 +230,26 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
           )}
         </div>
 
+        {experience.demos && (
+          <div className="mb-6 flex flex-wrap items-center gap-3">
+            <span className="text-sm font-semibold">Try the demos:</span>
+            {experience.demos.map((demo) => (
+              <a
+                key={demo.url}
+                href={demo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-input bg-background px-3 py-1.5 text-sm hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                data-umami-event="Experience Demo Click"
+                data-umami-event-label={demo.label}
+              >
+                {demo.label}
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+              </a>
+            ))}
+          </div>
+        )}
+
         {experience.highlights && (
           <dl className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-4">
             {experience.highlights.map((item) => (
