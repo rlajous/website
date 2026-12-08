@@ -247,7 +247,7 @@ export const startups: Experience[] = [
       { label: "Driver app", url: "https://ploti-app.navarrolajous.com" },
     ],
     highlights: [
-      { value: "Real", label: "Campaigns with paying clients" },
+      { value: "6", label: "Core team, plus a wrapping crew" },
       { value: "3", label: "Developers I led" },
       { value: "3", label: "Products: app, backoffice, landing" },
       { value: "17", label: "Months, from July 2018" },
