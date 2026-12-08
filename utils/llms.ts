@@ -18,7 +18,7 @@ import type { Project } from "@/domains/Project";
  * Date the portfolio content was last reviewed, printed in both llms files so
  * crawlers can judge freshness. Bump it when the content in `services/` changes.
  */
-const CONTENT_UPDATED = "2026-10-29";
+const CONTENT_UPDATED = "2026-12-08";
 
 /** Resolves a site path (e.g. a talk page) to an absolute URL; absolute URLs pass through. */
 function absoluteUrl(url: string): string {
@@ -98,7 +98,8 @@ export function generateLlmsTxt(): string {
     for (const job of group.entries) {
       const url = `${SITE_URL}/experience/${job.slug}`;
       const first = job.responsibilities[0];
-      const summary = first === undefined ? "" : ` ${responsibilityText(first)}`;
+      const text = job.summary ?? (first === undefined ? "" : responsibilityText(first));
+      const summary = text && ` ${text}`;
       lines.push(
         `- [${job.position} at ${job.company}](${url}): ${group.label}.${summary} (${currentPeriod(job)})`
       );
@@ -201,11 +202,19 @@ export function generateLlmsFullTxt(): string {
     if (startup.location) lines.push(`- **Location**: ${startup.location}`);
     lines.push(`- **Detail page**: [${SITE_URL}/experience/${startup.slug}](${SITE_URL}/experience/${startup.slug})`);
     lines.push("");
+    if (startup.summary) lines.push(startup.summary, "");
     lines.push("**Responsibilities:**");
     for (const r of startup.responsibilities) {
       lines.push(`- ${responsibilityMarkdown(r)}`);
     }
     lines.push("");
+    for (const section of startup.story ?? []) {
+      lines.push(`**${section.title}:** ${section.paragraphs.join(" ")}`);
+      for (const flow of section.flows ?? []) {
+        lines.push(`- ${flow.label}: ${flow.steps.join("; ")}`);
+      }
+      lines.push("");
+    }
     lines.push(`**Technologies:** ${startup.technologies.join(", ")}`);
     lines.push("");
   }

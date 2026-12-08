@@ -13,7 +13,7 @@ import { SITE_URL } from "@/constants/routes";
  * deploy trains crawlers to ignore `lastmod`. Bump this only when the static
  * pages or overall site structure meaningfully change.
  */
-const SITE_CONTENT_UPDATED = new Date("2026-10-29");
+const SITE_CONTENT_UPDATED = new Date("2026-12-08");
 
 /**
  * Derives a stable `lastModified` date from a human-readable period string by
@@ -99,7 +99,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const experiencePages: MetadataRoute.Sitemap = [...jobs, ...startups, ...freelance].map(
     (exp) => ({
       url: `${baseUrl}/experience/${exp.slug}`,
-      lastModified: lastModifiedFromPeriod(exp.period),
+      lastModified: exp.updated ? new Date(exp.updated) : lastModifiedFromPeriod(exp.period),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })

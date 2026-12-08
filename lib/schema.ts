@@ -203,7 +203,7 @@ export function getExperienceSchema(experience: Experience) {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     name: `${experience.position} at ${experience.company}`,
-    description: experience.responsibilities.map(responsibilityText).join(" "),
+    description: experience.summary ?? experience.responsibilities.map(responsibilityText).join(" "),
     mainEntity: {
       ...PERSON_REF,
       worksFor: positions.map(({ position, period }) => {
