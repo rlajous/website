@@ -12,7 +12,7 @@ const ploti = startups.find((startup) => startup.slug === "ploti");
 const plotiGallery = (title: string) => ploti?.screenshots?.filter((group) => group.title === title);
 
 const PLOTI_NOTE =
-  "Original code with demo data and fictional brands. The demo has no backend and its forms send nothing.";
+  "Screenshots and demo use demo data and fictional brands. The demo has no backend.";
 
 /**
  * Personal hobby and side projects displayed on the Side Projects tab of `/projects`.
@@ -209,17 +209,17 @@ export const earlyWork: Project[] = [
     type: "early-work",
     github: "",
     website: "https://ploti-app.navarrolajous.com",
-    period: "2018 - 2019",
+    period: "2018-2019",
     updated: "2026-12-08",
     description:
-      "React Native app where drivers signed up, shared their routes and picked a campaign to wrap their car for.",
+      "React Native app for drivers to sign up, share routes, and accept ad campaigns.",
     detailedDescription:
-      "The driver side of Ploti, car-wrap advertising for ride-hailing drivers. Built by the team I led: onboarding, route recording, campaign selection and earnings.",
+      "Led the team that built the driver app, the hardest part of Ploti to build.",
     features: [
-      "Onboarding with driver documents and vehicle details.",
-      "Route recording to match drivers with campaigns.",
-      "Campaign list, detail and wrap size selection.",
-      "Kilometres driven and money earned.",
+      "Sign up with driver documents and vehicle details.",
+      "Record and share driving routes.",
+      "Browse campaigns, view details, and choose a wrap size.",
+      "Track kilometers driven and earnings.",
     ],
     technologies: ["React Native", "Expo", "React Navigation", "Redux", "JavaScript"],
     banner: "/ploti/banner-app.jpg",
@@ -229,27 +229,27 @@ export const earlyWork: Project[] = [
   },
   {
     id: 102,
-    slug: "ploti-company-backoffice",
-    name: "Ploti Company Backoffice",
+    slug: "ploti-brand-dashboard",
+    name: "Ploti Brand Dashboard",
     company: "Ploti",
     type: "early-work",
     github: "",
     website: "https://ploti-empresas.navarrolajous.com",
-    period: "2018 - 2019",
+    period: "2018-2019",
     updated: "2026-12-08",
     description:
-      "React dashboard where brands tracked their campaigns: vehicles, kilometres, impressions, routes and heat maps.",
+      "React dashboard for brands to track their campaigns.",
     detailedDescription:
-      "The company side of Ploti. I wrote most of it: campaign totals, the vehicle list, and route and heat maps on Mapbox GL.",
+      "Wrote most of the dashboard, including campaign totals, vehicle lists, route maps, and heat maps on Mapbox GL.",
     features: [
-      "Kilometres, impressions and cost per campaign.",
-      "Vehicle list for each campaign.",
-      "Route maps and heat maps of where the cars drove.",
+      "View kilometers driven and estimated impressions by campaign.",
+      "View the vehicles in each campaign.",
+      "Explore campaign routes and heat maps.",
     ],
     technologies: ["React", "Redux", "Material UI", "Mapbox GL", "Chart.js", "D3", "i18next"],
     banner: "/ploti/banner-backoffice.jpg",
     logos: ["/assets/companies/ploti.png"],
-    gallery: plotiGallery("Company backoffice"),
+    gallery: plotiGallery("Brand dashboard"),
     galleryNote: PLOTI_NOTE,
   },
   {
@@ -260,16 +260,15 @@ export const earlyWork: Project[] = [
     type: "early-work",
     github: "",
     website: "https://ploti.navarrolajous.com",
-    period: "2018 - 2019",
+    period: "2018-2019",
     updated: "2026-12-08",
     description:
-      "Public site for drivers and companies, with driver sign-up and campaign quote requests.",
+      "Public site with separate pages for drivers and brands.",
     detailedDescription:
-      "Ploti's public site, built by the team I led, with a page and a sign-up flow for each side of the marketplace. Deployed on AWS with S3 and CloudFront.",
+      "Led the team that built Ploti's public site. Deployed on AWS with S3 and CloudFront.",
     features: [
-      "Separate pages for drivers and companies.",
-      "Driver registration.",
-      "Campaign quote requests for companies.",
+      "Sign up as a driver.",
+      "Request a campaign quote as a brand.",
     ],
     technologies: ["React", "React Router", "Axios", "AWS S3", "CloudFront"],
     banner: "/ploti/banner-landing.jpg",

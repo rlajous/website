@@ -243,7 +243,7 @@ export const startups: Experience[] = [
     updated: "2026-12-08",
     demos: [
       { label: "Landing page", url: "https://ploti.navarrolajous.com" },
-      { label: "Company backoffice", url: "https://ploti-empresas.navarrolajous.com" },
+      { label: "Brand dashboard", url: "https://ploti-empresas.navarrolajous.com" },
       { label: "Driver app", url: "https://ploti-app.navarrolajous.com" },
     ],
     highlights: [
@@ -348,7 +348,7 @@ export const startups: Experience[] = [
         ],
       },
     ],
-    screenshotsNote: "Screenshots use demo data and fictional brands. Maps have no base layer.",
+    screenshotsNote: "Screenshots and demos use demo data and fictional brands. The demos have no backend.",
   },
 ];
 

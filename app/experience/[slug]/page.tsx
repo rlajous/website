@@ -247,6 +247,7 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden />
               </a>
             ))}
+            <p className="w-full text-sm text-muted-foreground">Demo data, fictional brands, no backend.</p>
           </div>
         )}
 
