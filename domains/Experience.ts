@@ -34,6 +34,26 @@ export function responsibilityText(responsibility: Responsibility): string {
   return typeof responsibility === "string" ? responsibility : responsibility.text;
 }
 
+/** One titled block of the long-form story on an experience detail page. */
+export interface StorySection {
+  /** Section heading. */
+  title: string;
+  /** Paragraphs rendered in order. */
+  paragraphs: string[];
+  /** Optional ordered flows shown after the paragraphs, each rendered as numbered steps. */
+  flows?: { label: string; steps: string[] }[];
+}
+
+/** A group of product screenshots shown together on an experience detail page. */
+export interface ScreenshotGroup {
+  /** Name of the surface the screenshots belong to (e.g. "Driver app"). */
+  title: string;
+  /** Device shape, which decides the grid and the intrinsic image size. */
+  layout: "phone" | "desktop";
+  /** Screenshots in the order a user would see them. */
+  images: { src: string; alt: string; caption: string }[];
+}
+
 /**
  * Represents a professional role (employment or startup venture).
  *
@@ -74,4 +94,18 @@ export interface Experience {
    * nested timeline under the company name instead of a single position heading.
    */
   roles?: ExperienceRole[];
+  /** One or two sentences used for the meta description, structured data and llms files. */
+  summary?: string;
+  /** Social preview image path under `/public`; falls back to the site default. */
+  ogImage?: string;
+  /** ISO date of the last content change, used for the sitemap. */
+  updated?: string;
+  /** Short headline figures shown under the page header. */
+  highlights?: { value: string; label: string }[];
+  /** Long-form story of the project, shown on the detail page. */
+  story?: StorySection[];
+  /** Product screenshots, shown on the detail page after the story. */
+  screenshots?: ScreenshotGroup[];
+  /** Note under the screenshots, e.g. how they were produced. */
+  screenshotsNote?: string;
 }

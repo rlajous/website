@@ -214,24 +214,136 @@ export const startups: Experience[] = [
   {
     id: 2,
     slug: "ploti",
-    position: "Founding Member",
-    company: "PLOTI",
+    position: "Co-founder",
+    company: "Ploti",
     companyLogo: "/assets/companies/ploti.png",
-    period: "July 2018 — March 2019",
+    period: "July 2018 — November 2019",
     type: "startup",
     location: "Buenos Aires, Argentina",
     responsibilities: [
-      "Led front-end and back-end development of a GPS-based web and mobile product on AWS.",
+      "Co-founded Ploti and led product and engineering for a team of three developers. Ran campaigns for paying clients.",
+      "Led development of the React Native driver app, brand dashboard, landing page, and an Express + PostgreSQL API on AWS.",
+      "Wrote most of the brand dashboard, including campaign stats, vehicle lists, route maps, and heat maps.",
+      "Put GPS trackers in campaign cars and used nearby Bluetooth and Wi-Fi signals, Google Maps, and city data to estimate ad impressions.",
     ],
     technologies: [
       "AWS",
       "React.js",
+      "React Native",
+      "PostgreSQL",
       "Express.js",
       "Management",
       "Cloud Services",
       "Leadership",
       "GPS Technologies",
     ],
+    summary:
+      "Co-founded Ploti, a car-wrap advertising startup. Drivers earned money on their usual trips, and brands got reports with estimated impressions.",
+    ogImage: "/assets/ploti/og.jpg",
+    updated: "2026-12-08",
+    highlights: [
+      { value: "6", label: "Core team members" },
+      { value: "3", label: "Developers I led" },
+      { value: "3", label: "Driver app, brand dashboard, and landing page" },
+      { value: "17", label: "Months as co-founder" },
+    ],
+    story: [
+      {
+        title: "The product",
+        paragraphs: [
+          "Ploti paid drivers, mostly ride-hailing drivers, to carry ads on trips they already made. Brands got reports with estimated impressions.",
+          "A co-founder brought the idea, inspired by US companies like Wrapify and Carvertise. Ploti comes from the Argentine Spanish verb \"plotear\", meaning to wrap a car.",
+        ],
+      },
+      {
+        title: "How it worked",
+        paragraphs: [
+          "We paid for the wraps, and our crew installed them.",
+        ],
+        flows: [
+          {
+            label: "Driver",
+            steps: [
+              "Sign up and share your routes",
+              "Accept a campaign",
+              "Have our crew wrap your car and install a tracker",
+              "Drive as usual and get paid",
+            ],
+          },
+          {
+            label: "Brand",
+            steps: [
+              "Sign up and get a dashboard",
+              "Manage the campaign drivers",
+              "View routes and estimated impressions",
+              "Check projections",
+            ],
+          },
+        ],
+      },
+      {
+        title: "Measuring impressions",
+        paragraphs: [],
+        flows: [
+          {
+            label: "From the street to the report",
+            steps: [
+              "Detect nearby Bluetooth and Wi-Fi signals",
+              "Compare them with Google Maps data",
+              "Compare them with Buenos Aires city government data",
+              "Report estimated impressions to the brand",
+            ],
+          },
+        ],
+      },
+      {
+        title: "Takeaways",
+        paragraphs: [
+          "Selling was harder than building, even though the driver app was our hardest build.",
+          "Ploti shut down during the pandemic.",
+        ],
+      },
+    ],
+    screenshots: [
+      {
+        title: "Driver app",
+        layout: "phone",
+        images: [
+          { src: "/assets/ploti/app-register.jpg", alt: "Ploti: account registration form", caption: "Sign up" },
+          { src: "/assets/ploti/app-documents.jpg", alt: "Ploti: driver document upload step", caption: "Documents" },
+          { src: "/assets/ploti/app-vehicle.jpg", alt: "Ploti: vehicle details step", caption: "Your car" },
+          { src: "/assets/ploti/app-home.jpg", alt: "Ploti: home asking the driver to record a route", caption: "Record your route" },
+          { src: "/assets/ploti/app-recording.jpg", alt: "Ploti screen prompting the driver to drive 50 km", caption: "Drive to unlock campaigns" },
+          { src: "/assets/ploti/app-ready.jpg", alt: "Ploti: route confirmed and campaigns ready", caption: "Route ready" },
+          { src: "/assets/ploti/app-campaigns.jpg", alt: "Ploti: list of available campaigns", caption: "Available campaigns" },
+          { src: "/assets/ploti/app-detail.jpg", alt: "Ploti: campaign detail with wrap type, duration and payment", caption: "Campaign detail" },
+          { src: "/assets/ploti/app-wrap.jpg", alt: "Ploti: choice between wrap sizes", caption: "Choose the wrap" },
+          { src: "/assets/ploti/app-assigned.jpg", alt: "Ploti: home after applying to a campaign", caption: "Applied" },
+          { src: "/assets/ploti/app-earnings.jpg", alt: "Ploti earnings screen showing distance driven and money earned", caption: "Earnings" },
+          { src: "/assets/ploti/app-menu.jpg", alt: "Ploti: app side menu", caption: "Menu" },
+        ],
+      },
+      {
+        title: "Brand dashboard",
+        layout: "desktop",
+        images: [
+          { src: "/assets/ploti/company-stats.jpg", alt: "Ploti campaign charts for distance driven and estimated impressions", caption: "Campaign statistics" },
+          { src: "/assets/ploti/company-cars.jpg", alt: "Ploti: table of vehicles in a campaign", caption: "Vehicles in the campaign" },
+          { src: "/assets/ploti/company-heatmap.jpg", alt: "Ploti: heat map of where the campaign cars drove", caption: "Heat map" },
+          { src: "/assets/ploti/company-routes.jpg", alt: "Ploti: map of the routes driven", caption: "Routes" },
+          { src: "/assets/ploti/company-areas.jpg", alt: "Ploti: panel to draw a campaign area and set its price", caption: "Campaign areas and pricing" },
+        ],
+      },
+      {
+        title: "Landing page",
+        layout: "desktop",
+        images: [
+          { src: "/assets/ploti/landing.jpg", alt: "Ploti: landing page for drivers: earn money while you drive", caption: "For drivers" },
+          { src: "/assets/ploti/landing-companies.jpg", alt: "Ploti: landing page for companies: take your brand to the street", caption: "For companies" },
+        ],
+      },
+    ],
+    screenshotsNote: "Screenshots use demo data and fictional brands. Maps have no base layer.",
   },
 ];
 

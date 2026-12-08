@@ -12,6 +12,7 @@ import JsonLd from "@/components/JsonLd";
 import { getExperienceSchema } from "@/lib/schema";
 import { DISPLAY_NAME } from "@/constants/profile";
 import { responsibilityText } from "@/domains/Experience";
+import ScreenshotGallery from "@/components/ScreenshotGallery";
 
 /** Props for the experience detail page, receiving the slug from the dynamic route. */
 interface ExperiencePageProps {
@@ -51,7 +52,10 @@ export async function generateMetadata({
     };
   }
 
-  const summary = metaDescription(experience.responsibilities.map(responsibilityText).join(" "));
+  const summary = metaDescription(
+    experience.summary ?? experience.responsibilities.map(responsibilityText).join(" ")
+  );
+  const ogImage = experience.ogImage ?? DEFAULT_OG_IMAGE;
 
   return {
     title: `${experience.position} at ${experience.company} | ${DISPLAY_NAME}`,
@@ -73,11 +77,11 @@ export async function generateMetadata({
       title: `${experience.position} at ${experience.company}`,
       description: summary,
       type: "profile",
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage],
       title: `${experience.position} at ${experience.company}`,
       description: summary,
       creator: "@ro_lajous",
@@ -226,6 +230,17 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
           )}
         </div>
 
+        {experience.highlights && (
+          <dl className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+            {experience.highlights.map((item) => (
+              <div key={item.label} className="flex flex-col-reverse justify-end rounded-lg border border-border bg-card p-4">
+                <dt className="text-sm text-muted-foreground">{item.label}</dt>
+                <dd className="text-2xl font-bold">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
         {/* Responsibilities */}
         <div className="mb-6">
           <h3 className="text-xl font-semibold mb-3 flex items-center gap-2">
@@ -270,6 +285,38 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
               ))}
             </ul>
           </div>
+        )}
+
+        {experience.story?.map((section) => (
+          <div key={section.title} className="mb-6">
+            <h3 className="text-xl font-semibold mb-3">{section.title}</h3>
+            <div className="space-y-3">
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="text-muted-foreground">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+            {section.flows?.map((flow) => (
+              <div key={flow.label} className="mt-4">
+                <h4 className="mb-2 text-sm font-semibold">{flow.label}</h4>
+                <ol className="grid gap-2 sm:grid-cols-2 md:grid-cols-4">
+                  {flow.steps.map((step, i) => (
+                    <li key={step} className="flex gap-3 rounded-lg border border-border bg-card p-3 text-sm">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                        {i + 1}
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        ))}
+
+        {experience.screenshots && experience.screenshots.length > 0 && (
+          <ScreenshotGallery groups={experience.screenshots} note={experience.screenshotsNote} />
         )}
 
         {/* Technologies */}
