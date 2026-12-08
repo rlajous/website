@@ -215,16 +215,16 @@ export const startups: Experience[] = [
     id: 2,
     slug: "ploti",
     position: "Co-founder",
-    company: "PLOTI",
+    company: "Ploti",
     companyLogo: "/assets/companies/ploti.png",
     period: "July 2018 — November 2019",
     type: "startup",
     location: "Buenos Aires, Argentina",
     responsibilities: [
-      "Co-founded Ploti and led product and engineering with three developers, taking it from prototype to real campaigns with paying clients.",
-      "Led the build of the React Native driver app, the company backoffice, the landing page and an Express + PostgreSQL API on AWS.",
-      "Wrote most of the company backoffice: campaign stats, vehicle list, route maps and heat maps.",
-      "Got GPS trackers into real cars and estimated ad impressions from nearby Bluetooth and Wi-Fi signals, Google Maps and Buenos Aires city data.",
+      "Co-founded Ploti and led product and engineering for a team of three developers. Ran campaigns for paying clients.",
+      "Led development of the React Native driver app, brand dashboard, landing page, and an Express + PostgreSQL API on AWS.",
+      "Wrote most of the brand dashboard, including campaign stats, vehicle lists, route maps, and heat maps.",
+      "Put GPS trackers in campaign cars and used nearby Bluetooth and Wi-Fi signals, Google Maps, and city data to estimate ad impressions.",
     ],
     technologies: [
       "AWS",
@@ -238,27 +238,27 @@ export const startups: Experience[] = [
       "GPS Technologies",
     ],
     summary:
-      "Co-founded Ploti (2018-2019): car-wrap advertising with GPS trackers. Drivers earned money, brands got impression reports. With screenshots.",
+      "Co-founded Ploti, a car-wrap advertising startup. Drivers earned money on their usual trips, and brands got reports with estimated impressions.",
     ogImage: "/assets/ploti/og.jpg",
     updated: "2026-12-08",
     highlights: [
-      { value: "6", label: "Core team, plus a wrapping crew" },
+      { value: "6", label: "Core team members" },
       { value: "3", label: "Developers I led" },
-      { value: "3", label: "Products: app, backoffice, landing" },
-      { value: "17", label: "Months, from July 2018" },
+      { value: "3", label: "Driver app, brand dashboard, and landing page" },
+      { value: "17", label: "Months as co-founder" },
     ],
     story: [
       {
         title: "The product",
         paragraphs: [
-          "Ploti paid drivers to wrap their cars with ads and gave brands street advertising they could measure. Drivers, mostly from ride-hailing apps, earned extra money on trips they were already making.",
-          "One of my co-founders brought the idea, a model already working in the US with companies like Wrapify and Carvertise. The name comes from \"plotear\", Argentine Spanish for wrapping a car.",
+          "Ploti paid drivers, mostly ride-hailing drivers, to carry ads on trips they already made. Brands got reports with estimated impressions.",
+          "A co-founder brought the idea, inspired by US companies like Wrapify and Carvertise. Ploti comes from the Argentine Spanish verb \"plotear\", meaning to wrap a car.",
         ],
       },
       {
         title: "How it worked",
         paragraphs: [
-          "We paid for the wraps and had our own trained crew installing them.",
+          "We paid for the wraps, and our crew installed them.",
         ],
         flows: [
           {
@@ -266,16 +266,16 @@ export const startups: Experience[] = [
             steps: [
               "Sign up and share your routes",
               "Accept a campaign",
-              "Get the car wrapped and a tracker installed",
-              "Drive as usual and earn",
+              "Have our crew wrap your car and install a tracker",
+              "Drive as usual and get paid",
             ],
           },
           {
-            label: "Company",
+            label: "Brand",
             steps: [
               "Sign up and get a dashboard",
               "Manage the campaign drivers",
-              "Follow routes and impressions",
+              "View routes and estimated impressions",
               "Check projections",
             ],
           },
@@ -283,16 +283,14 @@ export const startups: Experience[] = [
       },
       {
         title: "Measuring impressions",
-        paragraphs: [
-          "No mileage fraud checks in the MVP. We trusted drivers.",
-        ],
+        paragraphs: [],
         flows: [
           {
             label: "From the street to the report",
             steps: [
-              "Tracker picks up nearby Bluetooth and Wi-Fi signals",
-              "Cross with Google Maps data",
-              "Cross with Buenos Aires city data",
+              "Detect nearby Bluetooth and Wi-Fi signals",
+              "Compare them with Google Maps data",
+              "Compare them with Buenos Aires city government data",
               "Report estimated impressions to the brand",
             ],
           },
@@ -301,8 +299,8 @@ export const startups: Experience[] = [
       {
         title: "Takeaways",
         paragraphs: [
-          "Selling was harder than building. The pandemic ended the company, but I still think the idea works.",
-          "What I took with me: a critical eye for what is worth building and what is not.",
+          "Selling was harder than building, even though the driver app was our hardest build.",
+          "Ploti shut down during the pandemic.",
         ],
       },
     ],
@@ -315,21 +313,21 @@ export const startups: Experience[] = [
           { src: "/assets/ploti/app-documents.jpg", alt: "Ploti: driver document upload step", caption: "Documents" },
           { src: "/assets/ploti/app-vehicle.jpg", alt: "Ploti: vehicle details step", caption: "Your car" },
           { src: "/assets/ploti/app-home.jpg", alt: "Ploti: home asking the driver to record a route", caption: "Record your route" },
-          { src: "/assets/ploti/app-recording.jpg", alt: "Ploti: screen asking the driver to drive 50 kilometres", caption: "Drive to unlock campaigns" },
+          { src: "/assets/ploti/app-recording.jpg", alt: "Ploti screen prompting the driver to drive 50 km", caption: "Drive to unlock campaigns" },
           { src: "/assets/ploti/app-ready.jpg", alt: "Ploti: route confirmed and campaigns ready", caption: "Route ready" },
           { src: "/assets/ploti/app-campaigns.jpg", alt: "Ploti: list of available campaigns", caption: "Available campaigns" },
           { src: "/assets/ploti/app-detail.jpg", alt: "Ploti: campaign detail with wrap type, duration and payment", caption: "Campaign detail" },
           { src: "/assets/ploti/app-wrap.jpg", alt: "Ploti: choice between wrap sizes", caption: "Choose the wrap" },
           { src: "/assets/ploti/app-assigned.jpg", alt: "Ploti: home after applying to a campaign", caption: "Applied" },
-          { src: "/assets/ploti/app-earnings.jpg", alt: "Ploti: kilometres driven and money earned", caption: "Earnings" },
+          { src: "/assets/ploti/app-earnings.jpg", alt: "Ploti earnings screen showing distance driven and money earned", caption: "Earnings" },
           { src: "/assets/ploti/app-menu.jpg", alt: "Ploti: app side menu", caption: "Menu" },
         ],
       },
       {
-        title: "Company backoffice",
+        title: "Brand dashboard",
         layout: "desktop",
         images: [
-          { src: "/assets/ploti/company-stats.jpg", alt: "Ploti: campaign statistics with kilometres and impressions charts", caption: "Campaign statistics" },
+          { src: "/assets/ploti/company-stats.jpg", alt: "Ploti campaign charts for distance driven and estimated impressions", caption: "Campaign statistics" },
           { src: "/assets/ploti/company-cars.jpg", alt: "Ploti: table of vehicles in a campaign", caption: "Vehicles in the campaign" },
           { src: "/assets/ploti/company-heatmap.jpg", alt: "Ploti: heat map of where the campaign cars drove", caption: "Heat map" },
           { src: "/assets/ploti/company-routes.jpg", alt: "Ploti: map of the routes driven", caption: "Routes" },
@@ -345,7 +343,7 @@ export const startups: Experience[] = [
         ],
       },
     ],
-    screenshotsNote: "Original code, run again in 2026 with demo data and fictional brands. Maps have no base layer.",
+    screenshotsNote: "Screenshots use demo data and fictional brands. Maps have no base layer.",
   },
 ];
 
