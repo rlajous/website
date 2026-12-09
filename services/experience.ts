@@ -191,14 +191,18 @@ export const startups: Experience[] = [
   {
     id: 1,
     slug: "dome",
-    position: "Founding Member",
+    position: "Founding Engineer",
     company: "Dome",
     companyLogo: "/assets/companies/dome.png",
     period: "April 2022 — December 2022",
     type: "startup",
     location: "Remote",
     responsibilities: [
-      "Built the product from scratch as a founding engineer, front end and back end, with CI/CD pipelines for both.",
+      "Joined as founding engineer and led the technical side with three developers, working with a designer, a product lead, and the CEO.",
+      "Helped build a web3 social network where members showed their NFTs and POAPs, and communities gated access by what members held.",
+      "Built the infrastructure: CI/CD with AWS CodeBuild and Docker, deployment on Elastic Beanstalk, and cron jobs on AWS Lambda.",
+      "Set up the API foundations, including Swagger docs, health checks, linting, and pull request standards, and wrote the analytics backend.",
+      "Integrated Polygon NFTs, token balances, and Lens following, and handled hiring, design reviews, and team management.",
     ],
     technologies: [
       "Next.js",
@@ -209,7 +213,110 @@ export const startups: Experience[] = [
       "Vercel",
       "Leadership",
       "Blockchain",
+      "PostgreSQL",
+      "Docker",
+      "Serverless",
     ],
+    summary:
+      "Founding engineer at Dome (2022), a web3 social network for on-chain communities. Led the technical team and built the infrastructure. With screenshots.",
+    ogImage: "/assets/dome/og.jpg",
+    updated: "2026-12-09",
+    highlights: [
+      { value: "9", label: "Months as founding engineer" },
+      { value: "7", label: "People on the team" },
+      { value: "3", label: "Developers I led" },
+      { value: "72", label: "Endpoints in the team API" },
+    ],
+    story: [
+      {
+        title: "The product",
+        paragraphs: [
+          "Dome gave on-chain communities one place to live. Members connected a wallet and built a public profile with their NFTs, POAPs, and DAOs. Communities got a directory of their members.",
+          "The team reached out while I was bidding on a token project for another company. We were seven: a designer, a CEO, a product lead, and four developers, me included.",
+        ],
+      },
+      {
+        title: "How it worked",
+        paragraphs: [
+          "There were no passwords. The backend issued a one-time code, the member signed it with their wallet, and the code rotated after every login.",
+        ],
+        flows: [
+          {
+            label: "Member",
+            steps: [
+              "Connect a wallet",
+              "Sign a message to log in",
+              "Pick your NFTs, POAPs, and DAOs",
+              "Share your public profile",
+            ],
+          },
+          {
+            label: "Community",
+            steps: [
+              "Sign in with Twitter",
+              "Set access requirements: an NFT, a POAP, or a token",
+              "Members join if they meet them",
+              "Browse the member directory",
+            ],
+          },
+        ],
+      },
+      {
+        title: "My part",
+        paragraphs: [
+          "I led the technical team and worked on product, design reviews, and hiring. On the code side I owned the infrastructure and the analytics backend.",
+          "Two Lambda jobs ran every 10 minutes and checked that members still owned the NFTs and POAPs on their profiles. The backend also recorded sessions, visits, and events. The community dashboard was not built.",
+        ],
+        flows: [
+          {
+            label: "Deploy",
+            steps: [
+              "CodeBuild builds a Docker image",
+              "Push the image to ECR",
+              "Run it on Elastic Beanstalk",
+            ],
+          },
+        ],
+      },
+      {
+        title: "Takeaways",
+        paragraphs: [
+          "The hardest part was the on-chain infrastructure, and it is what I still use most.",
+          "The team decided to close Dome in December 2022. Looking back, I am not sure we picked the best niche.",
+        ],
+      },
+    ],
+    screenshots: [
+      {
+        title: "Landing and sign-up",
+        layout: "desktop",
+        images: [
+          { src: "/assets/dome/landing-members.jpg", alt: "Dome landing page for members", caption: "Landing page" },
+          { src: "/assets/dome/wallet.jpg", alt: "Dome wallet connection options", caption: "Connect a wallet" },
+        ],
+      },
+      {
+        title: "Onboarding and profile",
+        layout: "desktop",
+        images: [
+          { src: "/assets/dome/onboarding-profile.jpg", alt: "Dome onboarding step to set up a profile", caption: "Profile setup" },
+          { src: "/assets/dome/onboarding-nfts.jpg", alt: "Dome onboarding step to pick NFTs", caption: "Pick your NFTs" },
+          { src: "/assets/dome/profile.jpg", alt: "Dome public profile with floating NFTs, links, and DAOs", caption: "Public profile" },
+        ],
+      },
+      {
+        title: "Communities",
+        layout: "desktop",
+        images: [
+          { src: "/assets/dome/landing-communities.jpg", alt: "Dome landing page for communities", caption: "For communities" },
+          { src: "/assets/dome/community.jpg", alt: "Dome community page with an about section", caption: "Community page" },
+          { src: "/assets/dome/directory.jpg", alt: "Dome community member directory with filters", caption: "Member directory" },
+          { src: "/assets/dome/access.jpg", alt: "Dome community settings for access requirements", caption: "Access requirements" },
+        ],
+      },
+    ],
+    screenshotsNote:
+      "Screenshots are from the original code running locally with demo data and fictional profiles. A team built Dome; the text above says which part was mine.",
   },
   {
     id: 2,
