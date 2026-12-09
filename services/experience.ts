@@ -218,8 +218,9 @@ export const startups: Experience[] = [
       "Serverless",
     ],
     summary:
-      "Founding engineer at Dome (2022), a web3 social network for on-chain communities. Led the technical team and built the infrastructure. With screenshots.",
+      "Founding engineer at Dome (2022), a web3 social network for on-chain communities. Led the technical team and built the infrastructure. With screenshots and a live demo.",
     ogImage: "/assets/dome/og.jpg",
+    demos: [{ label: "Live demo", url: "https://dome.navarrolajous.com" }],
     updated: "2026-12-09",
     highlights: [
       { value: "9", label: "Months as founding engineer" },
@@ -316,7 +317,7 @@ export const startups: Experience[] = [
       },
     ],
     screenshotsNote:
-      "Screenshots are from the original code running locally with demo data and fictional profiles. A team built Dome; the text above says which part was mine.",
+      "Screenshots and demo come from the original frontend with demo data and fictional profiles. The demo has no backend. A team built Dome; the text above says which part was mine.",
   },
   {
     id: 2,
