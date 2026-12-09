@@ -5,7 +5,7 @@ import { DISPLAY_NAME } from "@/constants/profile";
 export const metadata: Metadata = {
   title: `Projects | ${DISPLAY_NAME}`,
   description:
-    `Portfolio of hobby and open source projects by ${DISPLAY_NAME}.`,
+    `Projects by ${DISPLAY_NAME}: open source tools, hobby builds in web3 and AI, and early work including the Ploti driver app, brand dashboard and landing page.`,
   alternates: {
     canonical: "/projects",
   },
