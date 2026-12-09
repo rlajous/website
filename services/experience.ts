@@ -413,7 +413,7 @@ export const startups: Experience[] = [
         title: "Takeaways",
         paragraphs: [
           "Selling was harder than building, even though the driver app was our hardest build.",
-          "Ploti shut down during the pandemic, but I still think the idea works.",
+          "I left in November 2019. Ploti shut down during the pandemic, but I still think the idea works.",
         ],
       },
     ],
