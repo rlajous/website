@@ -149,6 +149,27 @@ export const jobs: Experience[] = [
       "Library Development",
       "Front-end Design Systems",
     ],
+    screenshots: [
+      {
+        title: "Marketplace",
+        layout: "desktop",
+        images: [
+          { src: "/assets/quipu/home.jpg", alt: "Quipu Market home page with tabs for products, services and businesses", caption: "Home" },
+        ],
+      },
+      {
+        title: "In the app",
+        layout: "phone",
+        images: [
+          { src: "/assets/quipu/businesses-map.jpg", alt: "Quipu Market businesses tab with a map of nearby businesses", caption: "Businesses on a map" },
+          { src: "/assets/quipu/create-product.jpg", alt: "Quipu Market form to create a product with price, stock, offer and combo", caption: "Create a product" },
+          { src: "/assets/quipu/ratings.jpg", alt: "Quipu Market ratings screen for a seller's products", caption: "Ratings" },
+          { src: "/assets/quipu/price-offer.jpg", alt: "Quipu Market chat with a form to propose a lower price", caption: "Price offer in chat" },
+        ],
+      },
+    ],
+    screenshotsNote:
+      "Screenshots come from the 2020 front end I worked on, running locally with test data.",
   },
   {
     id: 4,
