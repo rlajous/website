@@ -167,9 +167,20 @@ export const jobs: Experience[] = [
           { src: "/assets/quipu/price-offer.jpg", alt: "Quipu Market chat with a form to propose a lower price", caption: "Price offer in chat" },
         ],
       },
+      {
+        title: "Admin dashboard",
+        layout: "desktop",
+        images: [
+          { src: "/assets/quipu/admin-overview.jpg", alt: "Quipu admin dashboard overview with transaction, business and user statistics", caption: "Overview" },
+          { src: "/assets/quipu/admin-users.jpg", alt: "Quipu admin dashboard user table with campaign and balance columns", caption: "Users" },
+          { src: "/assets/quipu/admin-products.jpg", alt: "Quipu admin dashboard product table with inventory, rating and sales", caption: "Products" },
+          { src: "/assets/quipu/admin-business.jpg", alt: "Quipu admin dashboard business detail drawer with its products and block or validate buttons", caption: "Business detail" },
+          { src: "/assets/quipu/admin-create-campaign.jpg", alt: "Quipu admin dashboard form to create a campaign with usage conditions and assignment rules", caption: "Create a campaign" },
+        ],
+      },
     ],
     screenshotsNote:
-      "Screenshots come from the 2020 front end I worked on, running locally with test data.",
+      "Screenshots come from the 2020 front end I worked on. The storefront runs with test data and the admin dashboard with fictional demo data.",
   },
   {
     id: 4,
