@@ -23,7 +23,9 @@ export const education: Education[] = [
     thesis: {
       title: "Zero-Knowledge Proof of owning a Non-Fungible Token (NFT) on the blockchain",
       description:
-        "Research and implementation of zero-knowledge proofs to verify NFT ownership without revealing sensitive information on the blockchain. Developed a proof-of-concept system demonstrating privacy-preserving NFT verification.",
+        "Research on proving ownership of an NFT without revealing which wallet owns it, using zk-SNARKs on Ethereum. I reviewed the state of the art, designed an architecture and built a working prototype for event invitations, then tested it with users and measured its performance.",
+      link: "https://github.com/rlajous/MasterThesis",
+      projectSlug: "master-thesis",
     },
     technologies: [
       "Software Engineering",

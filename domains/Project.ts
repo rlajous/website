@@ -25,6 +25,8 @@ export interface Project {
   npm?: string;
   /** Optional documentation site URL. */
   docs?: string;
+  /** Slug of the related entry under `/education`, shown as a link on the detail page. */
+  educationSlug?: string;
   /** Human-readable date range (e.g. "Jan 2023 - Mar 2023"). */
   period: string;
   /** Short summary shown on the project card in the list view. */

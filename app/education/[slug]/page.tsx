@@ -224,6 +224,14 @@ export default async function EducationPage({ params }: EducationPageProps) {
                 <span>View Thesis</span>
               </a>
             )}
+            {edu.thesis.projectSlug && (
+              <Link
+                href={`/projects/${edu.thesis.projectSlug}`}
+                className="ml-4 inline-flex items-center gap-2 text-link hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
+              >
+                <span>About the project</span>
+              </Link>
+            )}
           </div>
         )}
 

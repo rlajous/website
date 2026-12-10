@@ -29,6 +29,8 @@ export interface Education {
     description: string;
     /** URL to the full thesis document or repository. */
     link?: string;
+    /** Slug of the matching entry under `/projects`, linked from the thesis block. */
+    projectSlug?: string;
   };
   /** Relevant courses completed, displayed as a list on the detail page. */
   coursework?: string[];
