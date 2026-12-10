@@ -469,4 +469,32 @@ export const earlyWork: Project[] = [
       "/assets/companies/technikum-wien.png",
     ],
   },
+  {
+    id: 8,
+    slug: "sia-ai-assignments",
+    name: "SIA Assignments",
+    company: "ITBA",
+    type: "early-work",
+    github: "",
+    website: "",
+    period: "2020",
+    description:
+      "Four group assignments in Java for ITBA's Artificial Intelligence course: search algorithms, genetic algorithms and neural networks.",
+    detailedDescription:
+      "Four assignments for the Artificial Intelligence course (SIA) at ITBA, written in Java with a team of five. They cover search, genetic algorithms with different selection and crossover methods, and neural networks, including the XOR problem.",
+    features: [
+      "Search algorithms for the first assignment.",
+      "A genetic algorithm with several crossover and selection methods, including uniform and annular crossover and ranking selection.",
+      "Neural networks, including the XOR problem and non-linear cases.",
+    ],
+    challenges: [
+      "Comparing the variants of each algorithm side by side.",
+      "Working through four assignments in a group of five.",
+    ],
+    impact:
+      "Hands-on practice with the classic search and learning methods behind modern AI.",
+    technologies: ["Java", "Gradle"],
+    banner: "",
+    logos: ["/assets/companies/itba.png"],
+  },
 ];
