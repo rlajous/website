@@ -256,7 +256,7 @@ export function getProjectSchema(project: Project) {
     name: project.name,
     description: project.detailedDescription || project.description,
     author: PERSON_REF,
-    dateCreated: project.period,
+    dateCreated: project.period.match(/\d{4}/)?.[0] ?? project.period,
     keywords: project.technologies.join(", "),
     ...(project.github && { codeRepository: project.github }),
     ...(project.website && { url: project.website }),

@@ -18,7 +18,7 @@ import type { Project } from "@/domains/Project";
  * Date the portfolio content was last reviewed, printed in both llms files so
  * crawlers can judge freshness. Bump it when the content in `services/` changes.
  */
-const CONTENT_UPDATED = "2026-12-09";
+const CONTENT_UPDATED = "2026-12-10";
 
 /** Resolves a site path (e.g. a talk page) to an absolute URL; absolute URLs pass through. */
 function absoluteUrl(url: string): string {

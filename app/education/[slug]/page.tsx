@@ -224,6 +224,60 @@ export default async function EducationPage({ params }: EducationPageProps) {
                 <span>View Thesis</span>
               </a>
             )}
+            {edu.thesis.projectSlug && (
+              <Link
+                href={`/projects/${edu.thesis.projectSlug}`}
+                className="ml-4 inline-flex items-center gap-2 text-link hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
+              >
+                <span>About the project</span>
+              </Link>
+            )}
+            {edu.thesis.pdf && (
+              <a
+                href={edu.thesis.pdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-4 inline-flex items-center gap-2 text-link hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
+              >
+                <FileText className="w-4 h-4" />
+                <span>Open the PDF</span>
+              </a>
+            )}
+            {edu.thesis.pdf && (
+              <iframe
+                src={`${edu.thesis.pdf}#view=FitH`}
+                title={`Thesis PDF: ${edu.thesis.title}`}
+                className="mt-4 h-[70vh] w-full rounded-md border border-border bg-background"
+                loading="lazy"
+              />
+            )}
+          </div>
+        )}
+
+        {/* Assignments */}
+        {edu.assignments && edu.assignments.length > 0 && (
+          <div className="mb-6">
+            <h3 className="text-xl font-semibold mb-3">Assignments</h3>
+            <ul className="space-y-4">
+              {edu.assignments.map((item) => (
+                <li key={item.title} className="border-l-2 border-border pl-4">
+                  <p className="text-sm text-muted-foreground">
+                    {item.course}
+                    {item.year ? ` · ${item.year}` : ""}
+                  </p>
+                  <h4 className="text-lg font-medium">
+                    {item.projectSlug ? (
+                      <Link href={`/projects/${item.projectSlug}`} className="text-link hover:underline">
+                        {item.title}
+                      </Link>
+                    ) : (
+                      item.title
+                    )}
+                  </h4>
+                  <p className="text-muted-foreground">{item.description}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
 

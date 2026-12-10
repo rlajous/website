@@ -233,6 +233,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <span>Visit Website</span>
             </a>
           )}
+          {project.educationSlug && (
+            <Link
+              href={`/education/${project.educationSlug}`}
+              className="inline-flex items-center gap-2 px-4 py-2 border border-input bg-background text-foreground rounded-lg hover:bg-accent hover:text-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              <BookOpen className="w-5 h-5" />
+              <span>Part of my master&apos;s degree</span>
+            </Link>
+          )}
         </div>
 
         {/* Description */}

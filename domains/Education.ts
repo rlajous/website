@@ -29,9 +29,28 @@ export interface Education {
     description: string;
     /** URL to the full thesis document or repository. */
     link?: string;
+    /** Slug of the matching entry under `/projects`, linked from the thesis block. */
+    projectSlug?: string;
+    /** Path of the thesis PDF under `/public`, shown in a viewer on the detail page. */
+    pdf?: string;
   };
   /** Relevant courses completed, displayed as a list on the detail page. */
   coursework?: string[];
+  /** Course assignments and projects, shown as a list on the detail page. */
+  assignments?: {
+    /** Name of the course. */
+    course: string;
+    /** Name of the assignment or project. */
+    title: string;
+    /** One or two sentences on what it was. */
+    description: string;
+    /** Slug of the matching entry under `/projects`, when there is one. */
+    projectSlug?: string;
+    /** Year it was done. */
+    year?: string;
+  }[];
+  /** Date (YYYY-MM-DD) the page content last changed, used for the sitemap. */
+  updated?: string;
   /** Academic honors or notable accomplishments. */
   achievements?: string[];
   /** Technology names rendered as badges on both the card and detail page. */
