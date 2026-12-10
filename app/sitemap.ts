@@ -108,7 +108,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Generate education detail pages
   const educationPages: MetadataRoute.Sitemap = education.map((edu) => ({
     url: `${baseUrl}/education/${edu.slug}`,
-    lastModified: lastModifiedFromPeriod(edu.period),
+    lastModified: edu.updated ? new Date(edu.updated) : lastModifiedFromPeriod(edu.period),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

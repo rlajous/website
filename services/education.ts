@@ -13,6 +13,7 @@ export const education: Education[] = [
   {
     id: 1,
     slug: "msc-technikum-wien",
+    updated: "2026-12-10",
     degree: "Master of Science in Engineering (MSc)",
     institution: "Fachhochschule Technikum Wien",
     period: "February 2022 — July 2023",
@@ -39,6 +40,7 @@ export const education: Education[] = [
   {
     id: 2,
     slug: "software-engineering-itba",
+    updated: "2026-12-10",
     degree: "Software Engineering",
     institution: "Instituto Tecnológico de Buenos Aires (ITBA)",
     period: "July 2015 — July 2023",

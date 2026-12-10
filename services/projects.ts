@@ -441,6 +441,7 @@ export const earlyWork: Project[] = [
   {
     id: 7,
     slug: "master-thesis",
+    updated: "2026-12-10",
     name: "Master's Thesis",
     company: "ITBA × Technikum Wien",
     type: "early-work",
@@ -485,6 +486,7 @@ export const earlyWork: Project[] = [
   {
     id: 8,
     slug: "sia-ai-assignments",
+    updated: "2026-12-10",
     name: "SIA Assignments",
     company: "ITBA",
     type: "early-work",

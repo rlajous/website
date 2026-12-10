@@ -49,6 +49,8 @@ export interface Education {
     /** Year it was done. */
     year?: string;
   }[];
+  /** Date (YYYY-MM-DD) the page content last changed, used for the sitemap. */
+  updated?: string;
   /** Academic honors or notable accomplishments. */
   achievements?: string[];
   /** Technology names rendered as badges on both the card and detail page. */
