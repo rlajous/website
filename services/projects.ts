@@ -288,22 +288,34 @@ export const earlyWork: Project[] = [
     description:
       "Yet Another Matrix Compiler — a domain-specific language compiler for matrix operations built with Lex and Yacc.",
     detailedDescription:
-      "A domain-specific language and compiler for matrix mathematics, built for ITBA's compiler-design course. Lexical analysis with Lex/Flex and grammar parsing with Yacc/Bison feed an abstract syntax tree that is translated into compilable C, letting users express matrix operations in a concise high-level syntax instead of hand-writing the equivalent C.",
+      "A small language and compiler for matrix math, built for ITBA's compilers course. A Lex lexer and a Yacc grammar parse a C-like syntax into nodes, which are type-checked and translated into C that gets compiled into an executable. A matrix is a type of its own, so programs can declare matrices and add, subtract and multiply them.",
     features: [
-      "A custom grammar for declaring matrices and expressing matrix arithmetic (addition, multiplication, transposition, and scalar operations).",
-      "A lexer built with Lex/Flex and a parser built with Yacc/Bison that produce an abstract syntax tree.",
-      "A code-generation stage that emits compilable C from the source language.",
-      "Compile-time semantic checks for matrix dimension compatibility.",
+      "A C-like syntax with int and matrix types, matrix literals, printf, while loops, if/else and #define.",
+      "Matrix addition, subtraction, multiplication and scalar multiplication as plain operators.",
+      "A Lex lexer and a Yacc parser, with a compiler.sh script that turns a source file into an executable.",
+      "A translation stage that writes the program out as C, and a type-checking module.",
     ],
     challenges: [
-      "Designing an unambiguous grammar that Yacc could parse cleanly without shift/reduce conflicts.",
-      "Validating matrix dimension compatibility at compile time rather than letting it fail at runtime.",
-      "Managing memory for intermediate matrix results in the generated C code.",
+      "Writing a grammar for the matrix literals and operators that Yacc could parse cleanly.",
+      "Translating each node of the tree into the right piece of C.",
+      "Keeping memory handling correct in the generated code.",
     ],
     impact:
-      "Exercised the full compiler pipeline end to end — lexing, parsing, AST construction, semantic analysis, and code generation — in a single project.",
+      "Went through every stage of a compiler in one project: lexing, parsing, type checking and code generation.",
     technologies: ["C", "Lex", "Yacc"],
-    banner: "",
+    banner: "/tp/ymca-compiler/banner.jpg",
+    gallery: [
+      {
+        title: "Compiling and running",
+        layout: "desktop",
+        images: [
+          { src: "/assets/tp/ymca-compiler/shot-1.jpg", alt: "Terminal showing the contents of Examples/input5.ymca and the compiler.sh invocation.", caption: "A YMCA program that declares matrices and prints their sum, product and scalar product" },
+          { src: "/assets/tp/ymca-compiler/shot-2.jpg", alt: "Terminal listing the matrices printed by the compiled program.", caption: "Output of the compiled program: sum, difference, product and scalar product" },
+          { src: "/assets/tp/ymca-compiler/shot-3.jpg", alt: "Terminal showing the source of a while-loop example and its ten numbered output lines.", caption: "A while-loop example, compiled and run" },
+        ],
+      },
+    ],
+    galleryNote: "Captured by building the repo and running its example programs. The output is real, unedited text from the terminal.",
     logos: ["/assets/companies/itba.png"],
   },
   {
@@ -316,24 +328,36 @@ export const earlyWork: Project[] = [
     website: "",
     period: "2019",
     description:
-      "University Operating Systems coursework: a small OS written in C and Assembly with custom kernel and bootloader.",
+      "An x86-64 operating system in C and Assembly with a scheduler, threads, memory allocator, semaphores, pipes and a shell, built for ITBA's Operating Systems course.",
     detailedDescription:
-      "An x86 operating system written from scratch in C and Assembly for ITBA's Operating Systems course. It covers the full path from power-on to a running kernel: a custom bootloader hands control to a kernel that sets up the low-level plumbing the rest of the system depends on.",
+      "An x86-64 operating system for ITBA's Operating Systems course, built on a bare-bones kernel template with the Pure64 bootloader. On top of that base my group wrote the kernel services: a scheduler with processes and threads, a buddy memory allocator, semaphores, mutexes, pipes and channels. A text-mode shell runs commands such as ps and a producer-consumer demo. The repo also holds the course's earlier assignments, a shared-memory program with worker processes and a socket client and server.",
     features: [
-      "A custom bootloader that prepares the CPU and loads the kernel into memory.",
-      "A kernel entry point bridging the Assembly boot stage and the C runtime.",
-      "Low-level interrupt and device handling to reach an interactive state.",
-      "A Makefile-driven build that produces a bootable disk image.",
+      "A scheduler with processes, threads and a ps command that lists them.",
+      "A buddy memory allocator.",
+      "Semaphores, mutexes, pipes and channels for synchronization and communication.",
+      "A text-mode shell with built-in commands and a producer-consumer demo.",
+      "Keyboard, real-time clock and interrupt handling.",
     ],
     challenges: [
-      "Transitioning the CPU from 16-bit real mode into 32-bit protected mode during boot.",
-      "Coordinating the handoff between Assembly and C across the boot boundary.",
-      "Debugging at the hardware level with no operating system underneath to lean on.",
+      "Context switching between processes and threads in a kernel with no libraries underneath.",
+      "Making the synchronization primitives correct without a debugger.",
+      "Sharing one memory allocator between the kernel and the processes.",
     ],
     impact:
-      "Built first-hand intuition for the hardware/software boundary — from the bootloader up to a running kernel.",
+      "Built first-hand understanding of what an operating system does, from interrupts to scheduling and memory.",
     technologies: ["C", "Assembly", "Makefile"],
-    banner: "",
+    banner: "/tp/complex-os/banner.jpg",
+    gallery: [
+      {
+        title: "Booting in QEMU",
+        layout: "desktop",
+        images: [
+          { src: "/assets/tp/complex-os/shot-2.jpg", alt: "Terminal output of echo and ps, then a threadTest process listed with four threads.", caption: "The shell running echo and ps, then a test process that shows up as one pid with four threads" },
+          { src: "/assets/tp/complex-os/shot-3.jpg", alt: "Producer-consumer demo output with full-buffer messages and a status line.", caption: "The producer-consumer demo: two producers and a consumer sharing a five-slot buffer" },
+        ],
+      },
+    ],
+    galleryNote: "Built from the TP2 directory of the repo and booted in QEMU. The screens are real captures of the text-mode display, scaled up.",
     logos: ["/assets/companies/itba.png"],
   },
   {
@@ -346,51 +370,78 @@ export const earlyWork: Project[] = [
     website: "",
     period: "2019",
     description:
-      "Companion Operating Systems coursework project — a simpler kernel exploration written in C and Assembly. BSD-3 licensed.",
+      "A small x86-64 kernel in C and Assembly with a graphical shell, a graph command and exception handlers, built for an ITBA course.",
     detailedDescription:
-      "A companion project to Complex-OS for ITBA's Operating Systems track. It pares an operating system down to its essential boot-to-kernel path in C and Assembly, kept deliberately small and readable as a learning reference. Released openly under the BSD-3-Clause license.",
+      "An x86-64 kernel written for an ITBA course, built on the same bare-bones template as Complex-OS. It boots into a graphical shell in a 1024x768 video mode, with a font renderer, a keyboard driver, interrupt handling and exception handlers. The shell draws graphs of lines and parabolas, prints the time and shows a register dump when the code divides by zero or runs an invalid instruction.",
     features: [
-      "A minimal bootloader and kernel entry point written in Assembly and C.",
-      "A focused, readable codebase intended as a reference for OS fundamentals.",
-      "A Makefile build that produces a bootable image.",
+      "A shell in a graphical video mode with its own font rendering.",
+      "Commands: echo, getTime, graph (lines and parabolas), clear, help and exit.",
+      "Handlers for the divide-by-zero and invalid-opcode exceptions that print the CPU registers.",
+      "A keyboard driver and interrupt dispatcher.",
+      "A Makefile build that produces a bootable image that runs in QEMU.",
     ],
     challenges: [
-      "Reducing an operating system to its essential boot and kernel-entry steps without breaking correctness.",
-      "Coordinating Assembly and C across the boot handoff in as little code as possible.",
+      "Drawing text and graphics with no library, one pixel at a time.",
+      "Catching CPU exceptions and showing the state of the registers.",
+      "Getting the Assembly and C parts to agree at the boot handoff.",
     ],
     impact:
-      "Distilled OS coursework into a minimal, reusable reference and shared it openly under BSD-3.",
+      "A small kernel with a visible result, which made low-level work easy to test and show.",
     technologies: ["C", "Assembly"],
-    banner: "",
+    banner: "/tp/simple-so/banner.jpg",
+    gallery: [
+      {
+        title: "Booting in QEMU",
+        layout: "desktop",
+        images: [
+          { src: "/assets/tp/simple-so/shot-1.jpg", alt: "Graphical shell listing its available commands.", caption: "The graphical shell and its command list" },
+          { src: "/assets/tp/simple-so/shot-2.jpg", alt: "Shell output of echo, getTime and a divide-by-zero exception with a register dump.", caption: "A divide-by-zero caught by the kernel, which prints the registers" },
+          { src: "/assets/tp/simple-so/shot-3.jpg", alt: "A parabola drawn on the black screen with green axes.", caption: "The graph command drawing a parabola" },
+        ],
+      },
+    ],
+    galleryNote: "Booted in QEMU. The screens are real captures of the graphical display, scaled down to fit. The clock shows the virtual machine's time minus three hours, as the code does.",
     logos: ["/assets/companies/itba.png"],
   },
   {
     id: 4,
     slug: "pop3-server",
-    name: "POP-3 Server",
+    name: "POP3 Proxy",
     company: "ITBA",
     type: "early-work",
     github: "https://github.com/rlajous/POP-3",
     website: "",
     period: "2019",
     description:
-      "A POP3 mail server implementation written in C for a university networking course.",
+      "A POP3 proxy in C with non-blocking I/O, a management protocol and a MIME filter, built for a university networking course.",
     detailedDescription:
-      "A POP3 mail-retrieval server implemented in C for ITBA's networking course. It follows the POP3 protocol's command/response state machine over TCP sockets, serving mail clients exactly as the specification prescribes.",
+      "A group project for ITBA's communication protocols course: a proxy that sits between mail clients and an origin POP3 server and relays their sessions. It uses non-blocking I/O to serve many clients at once, has its own management protocol (SPCP) with a client, and comes with a MIME filter that runs on the retrieved messages. The repo also holds the group report and the presentation.",
     features: [
-      "Implements core POP3 commands (USER, PASS, STAT, LIST, RETR, DELE, QUIT) across the AUTHORIZATION, TRANSACTION, and UPDATE states.",
-      "Handles multiple simultaneous client connections over TCP sockets.",
-      "Follows the POP3 RFC so standard mail clients can connect unmodified.",
+      "Relays POP3 sessions between clients and an origin server over TCP, parsing requests and responses on the way.",
+      "Serves several clients at the same time with non-blocking I/O.",
+      "SPCP, a management protocol with its own server side and command-line client.",
+      "A MIME filter (stripmime) that processes the messages passing through the proxy.",
     ],
     challenges: [
-      "Implementing the POP3 state machine so commands are only accepted in valid states.",
-      "Multiplexing many concurrent client connections without blocking.",
-      "Parsing and answering the line-based protocol exactly as clients expect.",
+      "Parsing the line-based POP3 protocol in both directions without blocking on slow clients.",
+      "Escaping and unescaping multi-line responses correctly while they stream through.",
+      "Designing a small management protocol next to the proxy itself.",
     ],
     impact:
-      "Deepened a practical understanding of application-layer protocols and socket programming in C.",
+      "A hands-on look at application-layer protocols and socket programming in C.",
     technologies: ["C", "Makefile"],
-    banner: "",
+    banner: "/tp/pop3-server/banner.jpg",
+    gallery: [
+      {
+        title: "Running the proxy",
+        layout: "desktop",
+        images: [
+          { src: "/assets/tp/pop3-server/shot-1.jpg", alt: "Terminal transcript of a full POP3 session through the proxy.", caption: "One POP3 session through the proxy: USER, PASS, STAT, LIST, RETR, QUIT" },
+          { src: "/assets/tp/pop3-server/shot-2.jpg", alt: "Terminal with interleaved, colour-coded transcripts of two simultaneous POP3 sessions.", caption: "Two clients served at the same time (first lines of the log)" },
+        ],
+      },
+    ],
+    galleryNote: "The repo is a POP3 proxy with its own management protocol and a MIME filter. The captures use a small fake origin server and test users I created, and show the proxy relaying sessions. The filter and the management client were not exercised.",
     logos: ["/assets/companies/itba.png"],
   },
   {
@@ -420,22 +471,35 @@ export const earlyWork: Project[] = [
     website: "",
     period: "2021",
     description:
-      "University project exploring container orchestration with Kubernetes and Docker.",
+      "A group assignment that runs a Node.js REST API in a multi-node Kubernetes cluster behind an nginx proxy.",
     detailedDescription:
-      "A hands-on lab exploring container orchestration: containerizing a small application with Docker and deploying it to a Kubernetes cluster to study how scheduling, scaling, and service networking work in practice.",
+      "A group assignment for ITBA's networks course. A Node.js REST API runs in a multi-node Kubernetes cluster, in two versions, with an nginx proxy in front of the cluster nodes. The repo has the manifests, the proxy configuration, a step-by-step guide and the slides from the presentation.",
     features: [
-      "Dockerized application images paired with Kubernetes manifests (deployments and services).",
-      "Experiments with horizontal scaling and replica/self-healing behavior.",
-      "Service discovery and networking between pods inside the cluster.",
+      "Kubernetes manifests for two versions of the API and a service that exposes it.",
+      "An nginx proxy that sends requests to the cluster nodes.",
+      "A guide to start the cluster and apply each manifest in order.",
+      "Slides for the class presentation.",
     ],
     challenges: [
-      "Understanding the Kubernetes object model — pods, deployments, services — and how the pieces compose.",
-      "Configuring container networking and exposing services correctly.",
+      "Exposing the service so that traffic from outside the cluster reaches it.",
+      "Running two versions of the same API side by side and choosing which one answers.",
+      "Making the proxy find the nodes.",
     ],
     impact:
-      "Built practical grounding in the container-orchestration concepts that underpin modern cloud deployments.",
-    technologies: ["Kubernetes", "Docker", "JavaScript"],
-    banner: "",
+      "A first hands-on look at running containers on a cluster with several nodes.",
+    technologies: ["Kubernetes", "Docker", "Node.js", "nginx"],
+    banner: "/tp/kubernetes/banner.jpg",
+    gallery: [
+      {
+        title: "The cluster running",
+        layout: "desktop",
+        images: [
+          { src: "/assets/tp/kubernetes/shot-1.jpg", alt: "Terminal showing three Ready nodes and two Running pods with their IPs and node names.", caption: "One control-plane node and two workers, with the v1 and v2 API pods on different workers" },
+          { src: "/assets/tp/kubernetes/shot-2.jpg", alt: "Terminal showing the service listing and a curl response with HTTP 200 from nginx.", caption: "The service on its node port, and a request answered by the API through the nginx proxy" },
+        ],
+      },
+    ],
+    galleryNote: "Recreated today on a throwaway three-node kind cluster instead of minikube, with the repo's manifests. The nginx proxy ran as a container next to the cluster, and only the version endpoint answers because the original database is gone. Some kubectl columns are trimmed.",
     logos: ["/assets/companies/itba.png"],
   },
   {
@@ -477,7 +541,19 @@ export const earlyWork: Project[] = [
       "Gnosis Chain",
       "LaTeX",
     ],
-    banner: "",
+    banner: "/tp/master-thesis/banner.jpg",
+    gallery: [
+      {
+        title: "From the thesis",
+        layout: "desktop",
+        images: [
+          { src: "/assets/tp/master-thesis/shot-1.jpg", alt: "Landing page design of the event app, a grid of events with filters and FAQs.", caption: "The high-fidelity design of the landing page" },
+          { src: "/assets/tp/master-thesis/shot-2.jpg", alt: "Design of the tickets page, with an event image beside a QR code for each ticket.", caption: "The tickets page, with a QR code for each event" },
+          { src: "/assets/tp/master-thesis/shot-3.jpg", alt: "Architecture diagram: Next.js frontend and backend, Gnosis Chain, Firestore, smart contract and zero-knowledge libraries.", caption: "The architecture of the prototype" },
+        ],
+      },
+    ],
+    galleryNote: "Figures from the thesis. The designs are the high-fidelity mockups of the prototype, not screenshots of the finished app.",
     logos: [
       "/assets/companies/itba.png",
       "/assets/companies/technikum-wien.png",
@@ -496,20 +572,32 @@ export const earlyWork: Project[] = [
     description:
       "Four group assignments in Java for ITBA's Artificial Intelligence course: search algorithms, genetic algorithms and neural networks.",
     detailedDescription:
-      "Four assignments for the Artificial Intelligence course (SIA) at ITBA, written in Java with a team of five. They cover search, genetic algorithms with different selection and crossover methods, and neural networks, including the XOR problem.",
+      "Four assignments for the Artificial Intelligence course (SIA) at ITBA, written in Java with a team of five. They cover search algorithms on a Sokoban puzzle, genetic algorithms with different selection and crossover methods, and neural networks, including the XOR problem.",
     features: [
-      "Search algorithms for the first assignment.",
+      "Search algorithms on Sokoban, including IDA* with custom heuristics.",
       "A genetic algorithm with several crossover and selection methods, including uniform and annular crossover and ranking selection.",
-      "Neural networks, including the XOR problem and non-linear cases.",
+      "Multilayer perceptrons, including the XOR problem and non-linear cases.",
     ],
     challenges: [
+      "Designing heuristics that cut down the number of nodes the search expands.",
       "Comparing the variants of each algorithm side by side.",
       "Working through four assignments in a group of five.",
     ],
     impact:
       "Hands-on practice with the classic search and learning methods behind modern AI.",
-    technologies: ["Java", "Gradle"],
-    banner: "",
+    technologies: ["Java", "Maven"],
+    banner: "/tp/sia-ai-assignments/banner.jpg",
+    gallery: [
+      {
+        title: "Running the assignments",
+        layout: "desktop",
+        images: [
+          { src: "/assets/tp/sia-ai-assignments/shot-1.jpg", alt: "Terminal showing the solved Sokoban board and the search statistics.", caption: "IDA* with a custom heuristic solving a Sokoban level in 78 moves, expanding 15,081 nodes in about 4 seconds" },
+          { src: "/assets/tp/sia-ai-assignments/shot-2.jpg", alt: "Terminal showing per-epoch training errors and four expected versus calculated XOR outputs.", caption: "A multilayer perceptron learning XOR: the error drops from 3.84 to 0.0013" },
+        ],
+      },
+    ],
+    galleryNote: "Built and run from the original code. The genetic algorithm needs data files that did not survive, so it is not shown. Parts of the output are shortened and marked with [...].",
     logos: ["/assets/companies/itba.png"],
   },
 ];
