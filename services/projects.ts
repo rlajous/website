@@ -112,6 +112,63 @@ export const hobby: Project[] = [
     ],
     banner: "/playpotrero.com.png",
   },
+  {
+    id: 6,
+    slug: "azki",
+    name: "AZKI",
+    company: "Personal Project",
+    type: "hobby",
+    github: "",
+    website: "https://azki.navarrolajous.com",
+    period: "2022",
+    updated: "2026-12-09",
+    description:
+      "Anonymous event tickets: guests prove with a zero-knowledge proof that they are on the invite list, without revealing which wallet they are.",
+    detailedDescription:
+      "Organizers upload a CSV of invited addresses and each address becomes a Semaphore identity in the event's Merkle tree. A guest signs a message with their wallet, gets a ticket with a QR code that carries a zk proof of membership, and the door checks that proof against a contract on Gnosis Chain. Built the Next.js app and its API routes, and adapted Semaphore's example contract to manage the event groups. The linked demo runs on sample events and simulates the wallet, the proof and the on-chain check, with no backend.",
+    features: [
+      "Create an event from a cover image and a CSV snapshot of invited addresses.",
+      "Sign a message with your wallet to get an anonymous ticket with a QR code.",
+      "Verify a ticket's proof at the door without learning who the guest is.",
+    ],
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "wagmi",
+      "RainbowKit",
+      "Semaphore",
+      "Solidity",
+      "Hardhat",
+      "Gnosis Chain",
+      "Firebase",
+    ],
+    banner: "/azki.jpg",
+    logos: ["/assets/companies/azki.png"],
+  },
+  {
+    id: 7,
+    slug: "nft-arcade",
+    name: "NFT Arcade",
+    company: "Personal Project",
+    type: "hobby",
+    github: "",
+    website: "https://nft-arcade.navarrolajous.com",
+    period: "2022-2023",
+    updated: "2026-12-09",
+    description:
+      "Browser games played with your own POAPs: spot yours among strangers' badges, or match pairs against the clock.",
+    detailedDescription:
+      "Players log in with a wallet and the games load their POAPs from the POAP API. The linked demo uses a snapshot of public POAP drops and a fictional collector instead, so it needs no wallet or API key.",
+    features: [
+      "POAP Memories: find your POAP among nine, with three lives.",
+      "POAP Memotest: match pairs of your POAPs, with more pairs and more time each level.",
+      "Log in with a wallet to play with your own collection.",
+    ],
+    technologies: ["Next.js", "React", "TypeScript", "Sass", "web3.js", "Web3Modal", "POAP API"],
+    banner: "/nft-arcade.jpg",
+    logos: ["/assets/companies/nft-arcade.png"],
+  },
 ];
 
 /**
