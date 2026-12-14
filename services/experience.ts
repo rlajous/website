@@ -348,6 +348,7 @@ export const startups: Experience[] = [
           { src: "/assets/dome/onboarding-profile.jpg", alt: "Dome onboarding step to set up a profile", caption: "Profile setup" },
           { src: "/assets/dome/onboarding-nfts.jpg", alt: "Dome onboarding step to pick NFTs", caption: "Pick your NFTs" },
           { src: "/assets/dome/profile.jpg", alt: "Dome public profile with floating NFTs, links, and DAOs", caption: "Public profile" },
+          { src: "/assets/dome/profile-dense.jpg", alt: "Dome public profile of a community member with DAO chips and social links", caption: "A member profile with DAOs and links" },
         ],
       },
       {
@@ -357,12 +358,15 @@ export const startups: Experience[] = [
           { src: "/assets/dome/landing-communities.jpg", alt: "Dome landing page for communities", caption: "For communities" },
           { src: "/assets/dome/community.jpg", alt: "Dome community page with an about section", caption: "Community page" },
           { src: "/assets/dome/directory.jpg", alt: "Dome community member directory with filters", caption: "Member directory" },
+          { src: "/assets/dome/community-directory-filtered.jpg", alt: "Dome community directory filtered by an event POAP, with the POAP filter open", caption: "Filtering the directory by POAP" },
+          { src: "/assets/dome/community-cono-sur.jpg", alt: "Dome community page for a Latin American builders group", caption: "Another community page" },
           { src: "/assets/dome/access.jpg", alt: "Dome community settings for access requirements", caption: "Access requirements" },
+          { src: "/assets/dome/community-list.jpg", alt: "Dome explore window listing the communities a member joined", caption: "Communities a member belongs to" },
         ],
       },
     ],
     screenshotsNote:
-      "Screenshots and demo come from the original frontend. The NFTs and POAPs are real examples from my public wallet; names and profiles are demo data. The demo has no backend. A team built Dome; the text above says which part was mine.",
+      "Screenshots and demo come from the original frontend. The NFTs and POAPs are real examples from my public wallet. Communities, people and DAOs are invented demo data. The demo has no backend. A team built Dome; the text above says which part was mine.",
   },
   {
     id: 2,
