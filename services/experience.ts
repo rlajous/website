@@ -266,7 +266,7 @@ export const startups: Experience[] = [
       "Founding engineer at Dome (2022), a web3 social network for on-chain communities. Led the technical team and built the infrastructure. With screenshots and a live demo.",
     ogImage: "/assets/dome/og.jpg",
     demos: [{ label: "Live demo", url: "https://dome.navarrolajous.com" }],
-    updated: "2026-12-09",
+    updated: "2026-12-14",
     highlights: [
       { value: "9", label: "Months as founding engineer" },
       { value: "7", label: "People on the team" },
@@ -362,7 +362,7 @@ export const startups: Experience[] = [
       },
     ],
     screenshotsNote:
-      "Screenshots and demo come from the original frontend with demo data and fictional profiles. The demo has no backend. A team built Dome; the text above says which part was mine.",
+      "Screenshots and demo come from the original frontend. The NFTs and POAPs are real examples from my public wallet; names and profiles are demo data. The demo has no backend. A team built Dome; the text above says which part was mine.",
   },
   {
     id: 2,
