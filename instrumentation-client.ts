@@ -19,6 +19,7 @@ if (typeof window !== "undefined") {
       api_host: "https://us.i.posthog.com",
       defaults: "2025-05-24",
       person_profiles: "identified_only",
+      cookieless_mode: "on_reject",
       cross_subdomain_cookie: true,
       capture_pageview: "history_change",
       capture_pageleave: true,
