@@ -239,7 +239,7 @@ export const startups: Experience[] = [
     position: "Founding Engineer",
     company: "Dome",
     companyLogo: "/assets/companies/dome.png",
-    period: "April 2022 — December 2022",
+    period: "April 2022 — early 2023",
     type: "startup",
     location: "Remote",
     responsibilities: [
@@ -268,7 +268,7 @@ export const startups: Experience[] = [
     demos: [{ label: "Live demo", url: "https://dome.navarrolajous.com" }],
     updated: "2026-12-14",
     highlights: [
-      { value: "9", label: "Months as founding engineer" },
+      { value: "10", label: "Months as founding engineer" },
       { value: "7", label: "People on the team" },
       { value: "3", label: "Developers I led" },
       { value: "72", label: "Endpoints in the team API" },
@@ -328,7 +328,7 @@ export const startups: Experience[] = [
         title: "Takeaways",
         paragraphs: [
           "The hardest part was the on-chain infrastructure, and it is what I still use most.",
-          "The team decided to close Dome in December 2022. Looking back, I am not sure we picked the best niche.",
+          "We launched on July 17, 2022 and took communities to production on December 21. Over the holidays users were not engaging, and in early 2023 we cut costs, including the analytics dashboard and the Lambda jobs, as the project wound down. Looking back, I am not sure we picked the best niche.",
         ],
       },
     ],
@@ -366,7 +366,7 @@ export const startups: Experience[] = [
       },
     ],
     screenshotsNote:
-      "Screenshots and demo come from the original frontend. The NFTs and POAPs are real examples from my public wallet. Communities, people and DAOs are invented demo data. The demo has no backend. A team built Dome; the text above says which part was mine.",
+      "Screenshots and demo come from the original frontend. The NFTs and POAPs are real examples from my public wallet. Communities, people and DAOs are invented demo data. The demo has no backend, and it comes with a guide: tasks that tick off as you try them, a switch between a collector and a newcomer wallet, and pins to leave comments. A team built Dome; the text above says which part was mine.",
   },
   {
     id: 2,

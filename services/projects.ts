@@ -12,7 +12,7 @@ const ploti = startups.find((startup) => startup.slug === "ploti");
 const plotiGallery = (title: string) => ploti?.screenshots?.filter((group) => group.title === title);
 
 const PLOTI_NOTE =
-  "Screenshots and demo use demo data and fictional brands. The demo has no backend.";
+  "Screenshots and demo use demo data and fictional brands. The demo has no backend, and it comes with a guide: tasks that tick off as you try them, and pins to leave comments.";
 
 /**
  * Personal hobby and side projects displayed on the Side Projects tab of `/projects`.
