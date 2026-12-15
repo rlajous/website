@@ -9,5 +9,5 @@ export const contentType = "image/png";
 
 /** Share card of the experience list page. */
 export default function Image() {
-  return renderSectionOgImage("Experience", "Webacy, POAP, Quipu Market, Wolox, and the startups Dome and Ploti.");
+  return renderSectionOgImage("Experience", "Webacy, POAP, Quipu Market, Wolox, and the startups Ceibo, Dome and Ploti.");
 }
