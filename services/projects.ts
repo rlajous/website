@@ -510,7 +510,7 @@ export const earlyWork: Project[] = [
     company: "ITBA × Technikum Wien",
     type: "early-work",
     github: "https://github.com/rlajous/MasterThesis",
-    website: "",
+    website: "https://azki.navarrolajous.com",
     educationSlug: "msc-technikum-wien",
     period: "2022 — 2023",
     description:
@@ -553,7 +553,7 @@ export const earlyWork: Project[] = [
         ],
       },
     ],
-    galleryNote: "Figures from the thesis. The designs are the high-fidelity mockups of the prototype, not screenshots of the finished app.",
+    galleryNote: "Figures from the thesis. The designs are the high-fidelity mockups of the prototype. The live demo, AZKI, is a front-end recreation with sample data, with no wallet or backend, and it includes a guide with tasks.",
     logos: [
       "/assets/companies/itba.png",
       "/assets/companies/technikum-wien.png",
