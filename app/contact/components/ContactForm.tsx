@@ -17,6 +17,7 @@ import { Loader2 } from "lucide-react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import posthog from "posthog-js";
 import { createContact } from "@/services/contacts";
 import { ToastAction } from "@/components/ui/toast";
 import { useToast } from "@/components/ui/use-toast";
@@ -61,6 +62,7 @@ export const ContactForm: React.FC = () => {
 
     try {
       await createContact(values);
+      posthog.capture("contact_submitted"); // no form content is sent
       toast({
         variant: "default",
         title: "Message sent!",

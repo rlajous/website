@@ -6,11 +6,12 @@
  */
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://cloud.umami.is https://vercel.live",
+  "script-src 'self' 'unsafe-inline' https://cloud.umami.is https://vercel.live https://us-assets.i.posthog.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev https://vercel.live wss://ws-us3.pusher.com",
+  "connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev https://vercel.live wss://ws-us3.pusher.com https://us.i.posthog.com https://us-assets.i.posthog.com",
+  "worker-src 'self' blob:",
   "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://vercel.live",
   "frame-ancestors 'self'",
   "object-src 'none'",
