@@ -235,6 +235,55 @@ export const jobs: Experience[] = [
 export const startups: Experience[] = [
   {
     id: 1,
+    slug: "ceibo",
+    position: "Founder",
+    company: "Ceibo",
+    companyLogo: "/assets/companies/ceibo.png",
+    period: "June 2025 — Present",
+    type: "startup",
+    location: "Remote",
+    companyUrl: "https://www.ceibo.me",
+    responsibilities: [
+      "Founded Ceibo, a travel app that tells you the entry requirements for a trip from official sources and offers curated audio walking tours of cities. I build it with a designer.",
+      "Built the entry-requirements engine: given a passport and a destination, with connections, it lists what you need. An admin review step will not mark a requirement as verified without an official source.",
+      "Made curated audio walking tours with narration in several languages that play offline in the app.",
+      {
+        text: "Shipped the iOS and Android app (Expo and React Native, with over-the-air updates), plus the web app, an admin, a creators portal and a developer portal.",
+        evidence: [
+          { label: "App Store", url: "https://apps.apple.com/app/id6772188640" },
+          { label: "Google Play", url: "https://play.google.com/store/apps/details?id=me.ceibo.travel" },
+        ],
+      },
+      {
+        text: "Opened a public developer API with keys, plans and quotas, and a Connect to Claude integration.",
+        evidence: [{ label: "Docs", url: "https://docs.ceibo.me" }],
+      },
+      "Run the infrastructure as code with AWS CDK: the API on ECS behind CloudFront and WAF, Lambda workers, Bedrock, SES and S3, released through CodeBuild and CodePipeline.",
+    ],
+    technologies: [
+      "TypeScript",
+      "NestJS",
+      "Next.js",
+      "React Native",
+      "Expo",
+      "PostgreSQL",
+      "AWS",
+      "AWS CDK",
+      "Vercel",
+      "Turborepo",
+      "Sentry",
+      "PostHog",
+    ],
+    summary:
+      "Founder of Ceibo, a travel app with entry requirements from official sources and curated audio walking tours. Live on the App Store and Google Play, with a public developer API.",
+    updated: "2026-12-15",
+    highlights: [
+      { value: "240", label: "Destinations" },
+      { value: "2.0.1", label: "App version on the App Store and Google Play" },
+    ],
+  },
+  {
+    id: 2,
     slug: "dome",
     position: "Founding Engineer",
     company: "Dome",
@@ -369,7 +418,7 @@ export const startups: Experience[] = [
       "Screenshots and demo come from the original frontend. The NFTs and POAPs are real examples from my public wallet. Communities, people and DAOs are invented demo data. The demo has no backend, and it comes with a guide: tasks that tick off as you try them, a switch between a collector and a newcomer wallet, and pins to leave comments. A team built Dome; the text above says which part was mine.",
   },
   {
-    id: 2,
+    id: 3,
     slug: "ploti",
     position: "Co-founder",
     company: "Ploti",

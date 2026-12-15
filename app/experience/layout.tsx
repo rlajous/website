@@ -5,7 +5,7 @@ import { DISPLAY_NAME } from "@/constants/profile";
 export const metadata: Metadata = {
   title: `Experience | ${DISPLAY_NAME}`,
   description:
-    `Work history of ${DISPLAY_NAME}: Product Engineer at Webacy, earlier roles at POAP, Quipu Market and Wolox, and the startups Dome and Ploti.`,
+    `Work history of ${DISPLAY_NAME}: Product Engineer at Webacy, earlier roles at POAP, Quipu Market and Wolox, and the startups Ceibo, Dome and Ploti.`,
   alternates: {
     canonical: "/experience",
   },
