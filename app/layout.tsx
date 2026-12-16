@@ -1,3 +1,4 @@
+import ConsentBanner from "@/components/ConsentBanner";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -117,6 +118,7 @@ export default function RootLayout({
             <Footer />
           </div>
           <Toaster />
+          <ConsentBanner />
         </ThemeProvider>
       </body>
     </html>
