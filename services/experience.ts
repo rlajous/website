@@ -609,6 +609,28 @@ export const freelance: Experience[] = [
   },
   {
     id: 2,
+    slug: "eggs-mint-site",
+    position: "NFT Mint Site",
+    company: "Eggs",
+    period: "2022",
+    type: "freelance",
+    location: "Remote",
+    responsibilities: [
+      "Built the front end of the mint site for the Eggs NFT collection: wallet connection, the mint transaction, a sold-out state, and links to the transaction on Etherscan and the collection on OpenSea.",
+      "Added an allowlist step, where the site checks the connected address against a list of approved addresses with proofs before minting.",
+      "Worked with one other front-end developer.",
+    ],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Web3.js",
+      "Web3Modal",
+      "Tailwind CSS",
+      "Material UI",
+    ],
+  },
+  {
+    id: 3,
     slug: "lukto-landing",
     position: "Lukto Landing Page",
     company: "Gamkat",
@@ -632,7 +654,7 @@ export const freelance: Experience[] = [
     banner: "/assets/Lukto.png",
   },
   {
-    id: 3,
+    id: 4,
     slug: "bepanthene-landing",
     position: "Bepanthene Landing Page",
     company: "Bepanthene",
@@ -656,7 +678,7 @@ export const freelance: Experience[] = [
     banner: "/assets/bepanthene.png",
   },
   {
-    id: 4,
+    id: 5,
     slug: "seeds-landing",
     position: "Seeds Landing Page",
     company: "Seeds",
