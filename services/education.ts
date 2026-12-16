@@ -110,4 +110,28 @@ export const education: Education[] = [
       "Data Structures",
     ],
   },
+  {
+    id: 3,
+    slug: "ux-ui-acamica",
+    updated: "2026-12-16",
+    degree: "UX/UI Design course",
+    institution: "Acámica",
+    period: "2020",
+    location: "Remote",
+    specialization: "UX/UI Design",
+    coursework: [
+      "User research: benchmarking, user personas, customer journey maps, insights and How Might We questions",
+      "Designing and testing an MVP",
+      "Heuristic evaluation and iterating on what testing showed",
+      "Handing a design off to a development team",
+    ],
+    technologies: [
+      "UX Research",
+      "User Personas",
+      "Customer Journey Mapping",
+      "Heuristic Evaluation",
+      "Information Architecture",
+      "Design Handoff",
+    ],
+  },
 ];
