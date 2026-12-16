@@ -577,7 +577,7 @@ export const freelance: Experience[] = [
       "Built the front end of Duckwards, where holders of the Nonconformist Ducks NFT collection sign in with their wallet, see their ducks and badges, and claim royalty rewards with a Merkle proof.",
       "Built Upside Ducks, a portal where holders approve their OG and Hell Ducks and send them through a smart contract, with each approval step guided one at a time.",
       "Connected both apps to the project's API and to the Ethereum contracts with web3.js, and read the holdings of the second collection from the OpenSea API.",
-      "Worked with one other front-end developer. Both apps are live.",
+      "Worked with one other front-end developer. Both apps are live, and I rebuilt each as a demo with sample data and a guide.",
     ],
     technologies: [
       "React",
@@ -590,6 +590,11 @@ export const freelance: Experience[] = [
       "OpenSea API",
     ],
     banner: "/assets/nonco-ducks/duckwards.jpg",
+    demos: [
+      { label: "Duckwards demo", url: "https://duckwards-demo.navarrolajous.com" },
+      { label: "Upside Ducks demo", url: "https://upside-ducks.navarrolajous.com" },
+    ],
+    demosNote: "Sample ducks and balances, no wallet or backend. The collection and its art belong to Nonconformist Ducks.",
     screenshots: [
       {
         title: "Holder portals",

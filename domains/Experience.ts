@@ -102,6 +102,8 @@ export interface Experience {
   updated?: string;
   /** Live demos linked from the detail page. */
   demos?: { label: string; url: string }[];
+  /** Overrides the default note shown under the demo links. */
+  demosNote?: string;
   /** Short headline figures shown under the page header. */
   highlights?: { value: string; label: string }[];
   /** Long-form story of the project, shown on the detail page. */
