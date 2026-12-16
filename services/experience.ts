@@ -565,6 +565,45 @@ export const startups: Experience[] = [
 export const freelance: Experience[] = [
   {
     id: 1,
+    slug: "nonco-ducks",
+    position: "Holder Portals",
+    company: "Nonconformist Ducks",
+    period: "2022",
+    type: "freelance",
+    location: "Remote",
+    companyUrl: "https://duckwards.nonconformistducks.com",
+    companyLogo: "/assets/companies/nonco-ducks.png",
+    responsibilities: [
+      "Built the front end of Duckwards, where holders of the Nonconformist Ducks NFT collection sign in with their wallet, see their ducks and badges, and claim royalty rewards with a Merkle proof.",
+      "Built Upside Ducks, a portal where holders approve their OG and Hell Ducks and send them through a smart contract, with each approval step guided one at a time.",
+      "Connected both apps to the project's API and to the Ethereum contracts with web3.js, and read the holdings of the second collection from the OpenSea API.",
+      "Worked with one other front-end developer. Both apps are live.",
+    ],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Web3.js",
+      "Web3Modal",
+      "WalletConnect",
+      "Tailwind CSS",
+      "Material UI",
+      "OpenSea API",
+    ],
+    banner: "/assets/nonco-ducks/duckwards.jpg",
+    screenshots: [
+      {
+        title: "Holder portals",
+        layout: "desktop",
+        images: [
+          { src: "/assets/nonco-ducks/duckwards.jpg", alt: "Duckwards sign-in screen with a Connect Wallet button over a forest scene", caption: "Duckwards, the royalties portal" },
+          { src: "/assets/nonco-ducks/upside.jpg", alt: "Upside Ducks sign-in screen with a Connect Wallet button over a night sky", caption: "Upside Ducks, the portal" },
+        ],
+      },
+    ],
+    screenshotsNote: "Both portals need a wallet that holds a duck, so these are the sign-in screens.",
+  },
+  {
+    id: 2,
     slug: "lukto-landing",
     position: "Lukto Landing Page",
     company: "Gamkat",
@@ -588,7 +627,7 @@ export const freelance: Experience[] = [
     banner: "/assets/Lukto.png",
   },
   {
-    id: 2,
+    id: 3,
     slug: "bepanthene-landing",
     position: "Bepanthene Landing Page",
     company: "Bepanthene",
@@ -612,7 +651,7 @@ export const freelance: Experience[] = [
     banner: "/assets/bepanthene.png",
   },
   {
-    id: 3,
+    id: 4,
     slug: "seeds-landing",
     position: "Seeds Landing Page",
     company: "Seeds",
