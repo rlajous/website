@@ -13,7 +13,7 @@ import { SITE_URL } from "@/constants/routes";
  * deploy trains crawlers to ignore `lastmod`. Bump this only when the static
  * pages or overall site structure meaningfully change.
  */
-const SITE_CONTENT_UPDATED = new Date("2026-12-08");
+const SITE_CONTENT_UPDATED = new Date("2026-12-29");
 
 /**
  * Derives a stable `lastModified` date from a human-readable period string by
