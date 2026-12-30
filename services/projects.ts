@@ -112,6 +112,74 @@ export const hobby: Project[] = [
     ],
     banner: "/playpotrero.com.png",
   },
+  {
+    id: 6,
+    slug: "leyendas-pombero",
+    updated: "2026-12-29",
+    name: "Leyendas",
+    company: "Personal Project",
+    type: "hobby",
+    github: "",
+    website: "https://pombero.navarrolajous.com",
+    period: "2026",
+    description:
+      "A pixel-art adventure game about Argentine folklore, played in the browser. I designed it and built it with AI help.",
+    detailedDescription:
+      "A short adventure game about four Argentine legends: the Pombero, the Luz Mala, the Lobizón and the Ucumar. Five dogs and two grandparents walk through each story with scares and jokes, and there is no combat and no way to lose. I worked on the design and direction. The code, most of the art and the voices were made with AI tools. The game is in Spanish.",
+    features: [
+      "Four chapters, each set in a different region of Argentina.",
+      "Each dog has its own ability, like hiding, pushing or sniffing.",
+      "Plays with a keyboard or with touch controls on a phone.",
+      "Progress is saved in the browser, with no account.",
+    ],
+    technologies: ["TypeScript", "Canvas", "Vite", "Vitest", "Generative AI"],
+    banner: "/pombero/banner.jpg",
+    gallery: [
+      {
+        title: "In the game",
+        layout: "desktop",
+        images: [
+          { src: "/assets/pombero/shot-1.jpg", alt: "Pixel-art farmhouse kitchen with a grandmother in a rocking chair and two dogs.", caption: "Chapter 1, the dark house" },
+          { src: "/assets/pombero/shot-2.jpg", alt: "Night scene on the plains with a mail truck, two grandparents and a group of dogs.", caption: "Chapter 2, the Luz Mala" },
+          { src: "/assets/pombero/shot-3.jpg", alt: "A small rural school at night with the dogs arriving to deliver a letter.", caption: "Chapter 4, the Ucumar" },
+        ],
+      },
+    ],
+  },
+  {
+    id: 7,
+    slug: "cinema-ticketing-concept",
+    updated: "2026-12-29",
+    name: "Cinema Ticketing Concept",
+    company: "Unofficial Concept",
+    type: "hobby",
+    github: "",
+    website: "https://cine.navarrolajous.com",
+    period: "2026",
+    description:
+      "An unofficial concept redesign of how you buy tickets at Showcase, an Argentine cinema chain. It does not sell or charge anything.",
+    detailedDescription:
+      "A clickable concept that rethinks buying a cinema ticket on a phone: which showings you can still make, which seats are best, and paying without an account. It is unofficial and has no relation to Showcase or IMAX. Showtimes and prices come from the cinema's public pages. Seats, payment and tickets are simulated, nothing is sold or charged, and what you type stays in your browser. I built it with AI help. The concept is in Spanish.",
+    features: [
+      "Opens with the showings you can still get to at your cinema.",
+      "Suggests seats and shows an approximate view of the screen from each one.",
+      "Simulated checkout with no account, including splitting the payment.",
+      "Falls back to a dated local copy when the public listings cannot be read.",
+    ],
+    technologies: ["React", "TypeScript", "Vite", "Vercel Functions"],
+    banner: "/cine-concept/banner.jpg",
+    gallery: [
+      {
+        title: "The concept",
+        layout: "desktop",
+        images: [
+          { src: "/assets/cine-concept/shot-1.jpg", alt: "Seat selection screen with a seat map and an order summary.", caption: "Choosing seats, with the best pair already suggested" },
+          { src: "/assets/cine-concept/shot-2.jpg", alt: "Price table by day and format, with the current day highlighted.", caption: "Prices by day, with today highlighted" },
+        ],
+      },
+    ],
+    galleryNote: "Unofficial concept. Names, logos and posters belong to their owners.",
+  },
 ];
 
 /**
