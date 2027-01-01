@@ -43,8 +43,8 @@ export default function PrivacyPage() {
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">Games and demos on subdomains</h2>
         <p>
-          They are separate apps and may measure use their own way. Leyendas, for example, sends
-          anonymous game events to PostHog with a random ID kept in your browser, whatever you
+          They are separate apps and may measure use their own way. El julepe de Seven y Frontera, for example,
+          sends anonymous game events to PostHog with a random ID kept in your browser, whatever you
           choose here. It sets no cookies and records no session.
         </p>
       </section>
