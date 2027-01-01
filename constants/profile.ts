@@ -28,6 +28,20 @@ export const JOB_TITLE = "Product Engineer";
 export const HEADLINE_SUMMARY =
   "building developer platforms, SDKs, and multi-chain infrastructure across Engineering, Product, and Customers.";
 
+/**
+ * Direct email shown on the contact and privacy pages. Set `NEXT_PUBLIC_CONTACT_EMAIL` to
+ * publish one; without it the pages only offer the form.
+ */
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+
+/** Figures shown on the home page, taken from `public/resume.pdf`. Update both together. */
+export const HIGHLIGHTS = [
+  { value: "7+", label: "years taking products to production" },
+  { value: "~4M", label: "billable API calls a week at Webacy" },
+  { value: "50+", label: "organizations served at Webacy" },
+  { value: "13", label: "chains covered by Webacy risk scoring" },
+];
+
 /** Public X (formerly Twitter) profile. */
 export const X_URL = "https://x.com/ro_lajous";
 

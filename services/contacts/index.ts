@@ -10,14 +10,14 @@ import { Contact } from "./types/contact";
  * @returns The parsed JSON response from the API with a success message.
  * @throws Re-throws network errors and server validation errors.
  */
-export async function createContact({ name, email, message }: Contact) {
+export async function createContact(contact: Contact) {
   try {
     const response = await fetch("/api/contact", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ name, email, message }),
+      body: JSON.stringify(contact),
     });
 
     if (!response.ok) {

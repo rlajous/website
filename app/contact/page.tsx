@@ -2,7 +2,8 @@ import { Metadata } from "next";
 import { ContactForm } from "./components/ContactForm";
 import { LinkedInLink } from "@/components/social/LinkedInLink";
 import { GitHubLink } from "@/components/social/GitHubLink";
-import { DISPLAY_NAME } from "@/constants/profile";
+import { EmailLink } from "@/components/social/EmailLink";
+import { CONTACT_EMAIL, DISPLAY_NAME } from "@/constants/profile";
 
 /** Metadata for the contact page (title, description, canonical URL). */
 export const metadata: Metadata = {
@@ -34,6 +35,12 @@ export default function ContactPage() {
         </p>
 
         <ContactForm />
+
+        {CONTACT_EMAIL ? (
+          <div className="flex justify-center">
+            <EmailLink email={CONTACT_EMAIL} />
+          </div>
+        ) : null}
 
         <div className="flex items-center justify-center gap-6">
           <LinkedInLink profile={linkedInProfile} showText={true} />

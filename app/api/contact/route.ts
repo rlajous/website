@@ -1,33 +1,26 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { render } from "@react-email/render";
-import { z } from "zod";
 import ContactEmailTemplate from "@/components/emails-templates/ContactEmailTemplate";
 import getEnv from "@/utils/getEnv";
+import { contactSchema, HONEYPOT_FIELD } from "@/lib/contact";
+import { isRateLimited } from "@/lib/rateLimit";
 
 const resend = new Resend(getEnv(process.env.RESEND_API_KEY, "RESEND_API_KEY"));
 const recipientEmail = getEnv(process.env.RECIPIENT_EMAIL, "RECIPIENT_EMAIL");
-
-/**
- * Server-side Zod validation schema for the contact form payload.
- * Mirrors the client-side schema in {@link ContactForm}.
- */
-const ContactSchema = z.object({
-  name: z.string().min(1, "Name is required"),
-  email: z.string().email({ message: "Valid email is required" }),
-  message: z.string().min(1, "Message is required"),
-});
 
 /**
  * Handles contact form submissions.
  *
  * **Endpoint:** `POST /api/contact`
  *
- * **Request body:** JSON with `name`, `email`, and `message` fields.
+ * **Request body:** JSON with `name`, `email`, and `message` fields. A filled honeypot field
+ * gets a normal-looking success and nothing is sent.
  *
  * **Responses:**
  * - `200` — `{ message, data }` on successful email delivery.
  * - `400` — `{ error, issues }` when Zod validation fails.
+ * - `429` — `{ error }` after too many messages from one address.
  * - `500` — `{ error }` when Resend or an unexpected error occurs.
  *
  * @param request - The incoming HTTP request with a JSON body.
@@ -36,7 +29,11 @@ const ContactSchema = z.object({
 export async function POST(request: Request): Promise<NextResponse> {
   try {
     const body = await request.json();
-    const parsed = ContactSchema.safeParse(body);
+    if (body?.[HONEYPOT_FIELD]) {
+      return NextResponse.json({ message: "Email sent successfully" });
+    }
+
+    const parsed = contactSchema.safeParse(body);
 
     if (!parsed.success) {
       return NextResponse.json(
@@ -45,11 +42,22 @@ export async function POST(request: Request): Promise<NextResponse> {
       );
     }
 
-    const { name, email, message } = parsed.data;
+    // Vercel sets this header itself, so the caller cannot choose it.
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+    if (isRateLimited(ip)) {
+      return NextResponse.json(
+        { error: "Too many messages. Please try again in a few minutes." },
+        { status: 429 }
+      );
+    }
+
+    const { email, message } = parsed.data;
+    const name = parsed.data.name.replace(/[\r\n]+/g, " ");
 
     const { data, error } = await resend.emails.send({
-      from: `${name} <onboarding@resend.dev>`,
+      from: "Website contact form <onboarding@resend.dev>",
       to: [recipientEmail],
+      replyTo: email,
       subject: `New Contact Form Submission by ${name}, ${email}`,
       // Rendered here instead of passing `react`: Resend loads @react-email/render through a
       // dynamic import that doesn't resolve inside the Next server bundle ("Failed to render

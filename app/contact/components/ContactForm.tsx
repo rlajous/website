@@ -14,24 +14,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
 
-import { z } from "zod";
+import type { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import posthog from "posthog-js";
 import { createContact } from "@/services/contacts";
+import { CONTACT_LIMITS, contactSchema, HONEYPOT_FIELD } from "@/lib/contact";
 import { ToastAction } from "@/components/ui/toast";
 import { useToast } from "@/components/ui/use-toast";
-
-/**
- * Client-side Zod validation schema for the contact form.
- * Provides immediate feedback before submission; the server-side schema
- * in `/api/contact` is authoritative and may differ in validation details.
- */
-const schema = z.object({
-  name: z.string().min(1, "Name is required"),
-  email: z.string().email("Invalid email").min(1, "Email is required"),
-  message: z.string().min(1, "Message is required"),
-});
 
 /**
  * Contact form with Zod validation, react-hook-form integration, and toast notifications.
@@ -43,8 +33,8 @@ const schema = z.object({
  * Client component — requires `useForm`, `useToast`, and `useState`.
  */
 export const ContactForm: React.FC = () => {
-  const form = useForm<z.infer<typeof schema>>({
-    resolver: zodResolver(schema),
+  const form = useForm<z.infer<typeof contactSchema>>({
+    resolver: zodResolver(contactSchema),
     defaultValues: {
       name: "",
       email: "",
@@ -57,12 +47,14 @@ export const ContactForm: React.FC = () => {
 
   const [isSubmitting, setIsSubmitting] = React.useState(false);
 
-  async function onSubmit(values: z.infer<typeof schema>) {
+  const [trap, setTrap] = React.useState("");
+
+  async function onSubmit(values: z.infer<typeof contactSchema>) {
     setIsSubmitting(true);
 
     try {
-      await createContact(values);
-      posthog.capture("contact_submitted"); // no form content is sent
+      await createContact({ ...values, [HONEYPOT_FIELD]: trap });
+      if (!trap) posthog.capture("contact_submitted"); // no form content is sent
       toast({
         variant: "default",
         title: "Message sent!",
@@ -74,7 +66,7 @@ export const ContactForm: React.FC = () => {
       toast({
         variant: "destructive",
         title: "Uh oh! Something went wrong.",
-        description: "There was a problem with your request.",
+        description: error instanceof Error ? error.message : "There was a problem with your request.",
         action: (
           <ToastAction altText="Try again" onClick={handleSubmit(onSubmit)}>
             Try again
@@ -89,6 +81,10 @@ export const ContactForm: React.FC = () => {
   return (
     <Form {...form}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+        <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <label htmlFor={HONEYPOT_FIELD}>Leave this empty</label>
+          <input value={trap} onChange={(event) => setTrap(event.target.value)} id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
+        </div>
         <FormField
           control={control}
           name="name"
@@ -101,6 +97,7 @@ export const ContactForm: React.FC = () => {
                   {...field}
                   data-umami-event="Form Field Focus"
                   data-umami-event-field="name"
+                  maxLength={CONTACT_LIMITS.name}
                 />
               </FormControl>
               <FormMessage />
@@ -120,6 +117,7 @@ export const ContactForm: React.FC = () => {
                   type="email"
                   data-umami-event="Form Field Focus"
                   data-umami-event-field="email"
+                  maxLength={CONTACT_LIMITS.email}
                 />
               </FormControl>
               <FormMessage />
@@ -138,6 +136,7 @@ export const ContactForm: React.FC = () => {
                   {...field}
                   data-umami-event="Form Field Focus"
                   data-umami-event-field="message"
+                  maxLength={CONTACT_LIMITS.message}
                 />
               </FormControl>
               <FormMessage />

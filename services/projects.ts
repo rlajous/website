@@ -115,6 +115,7 @@ export const hobby: Project[] = [
   {
     id: 6,
     slug: "leyendas-pombero",
+    featured: true,
     updated: "2026-12-29",
     name: "Leyendas",
     company: "Personal Project",
