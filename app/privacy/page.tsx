@@ -53,8 +53,8 @@ export default function PrivacyPage() {
         <h2 className="text-lg font-semibold">Contact form</h2>
         <p>
           Your name, email and message are sent to me by email through Resend and are not sent to
-          the analytics tools. Your IP address is held in the server&apos;s memory for a few minutes
-          to limit spam. The site is hosted on Vercel, which keeps standard server logs.
+          the analytics tools. To limit spam, your IP address is kept in the server&apos;s memory only.
+          After ten minutes it is dropped when the next message arrives, or when the server restarts. The site is hosted on Vercel, which keeps standard server logs.
         </p>
       </section>
 

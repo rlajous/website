@@ -24,10 +24,19 @@ function loadUmami() {
   document.head.appendChild(script);
 }
 
-if (typeof window !== "undefined") {
+/** Reads and applies the `?notrack=` opt-out. Browsers that block storage can only use the URL. */
+function isOptedOutDevice(): boolean {
   const q = /[?&]notrack=(\d)/.exec(window.location.search);
-  if (q) window.localStorage.setItem("ph_notrack", q[1]);
-  const optedOut = window.localStorage.getItem("ph_notrack") === "1";
+  try {
+    if (q) window.localStorage.setItem("ph_notrack", q[1]);
+    return window.localStorage.getItem("ph_notrack") === "1";
+  } catch {
+    return q?.[1] === "1";
+  }
+}
+
+if (typeof window !== "undefined") {
+  const optedOut = isOptedOutDevice();
   const isLocal = /^(localhost|127\.|0\.0\.0\.0)/.test(window.location.hostname);
 
   if (!optedOut && !isAutomatedBrowser()) {
