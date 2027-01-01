@@ -71,7 +71,7 @@ export const metadata: Metadata = {
 
 /**
  * Root layout providing the HTML structure, Inter font, theme provider, header,
- * footer, toaster, Schema.org scripts, and Umami analytics.
+ * footer, toaster and Schema.org scripts. Analytics start in `instrumentation-client.ts`.
  *
  * Wraps all pages and is rendered on every route.
  *
@@ -84,18 +84,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          defer
-          src="https://cloud.umami.is/script.js"
-          data-website-id="713a1de9-3ad6-4aaf-a155-be6023b95c4f"
-          data-auto-track="true"
-          data-domains="navarrolajous.com,www.navarrolajous.com"
-          data-cache="true"
-          data-track-outbound="true"
-          data-disable-adblocker="true"
-        ></script>
-      </head>
       <body className={inter.className}>
         <JsonLd data={getWebsiteSchema()} />
         <ThemeProvider

@@ -13,7 +13,7 @@ import { SITE_URL } from "@/constants/routes";
  * deploy trains crawlers to ignore `lastmod`. Bump this only when the static
  * pages or overall site structure meaningfully change.
  */
-const SITE_CONTENT_UPDATED = new Date("2026-12-29");
+const SITE_CONTENT_UPDATED = new Date("2027-01-01");
 
 /**
  * Derives a stable `lastModified` date from a human-readable period string by
@@ -86,6 +86,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: SITE_CONTENT_UPDATED,
       changeFrequency: "monthly",
       priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/privacy`,
+      lastModified: SITE_CONTENT_UPDATED,
+      changeFrequency: "yearly",
+      priority: 0.2,
     },
     {
       url: `${baseUrl}/contact`,

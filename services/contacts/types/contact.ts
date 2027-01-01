@@ -9,4 +9,6 @@ export interface Contact {
   email: string;
   /** Body of the contact message. */
   message: string;
+  /** Honeypot: empty for people, filled in by bots. */
+  hp_extra?: string;
 }

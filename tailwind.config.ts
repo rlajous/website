@@ -71,9 +71,11 @@ const config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        // Moves only. Starting at opacity 0 hid the main text while loading and kept
+        // browsers from counting it as rendered.
         "fade-in-up": {
-          from: { opacity: "0", transform: "translateY(12px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
+          from: { transform: "translateY(12px)" },
+          to: { transform: "translateY(0)" },
         },
         "fade-in": {
           from: { opacity: "0" },

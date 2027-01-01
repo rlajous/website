@@ -15,6 +15,8 @@ export interface Project {
   name: string;
   /** Company or organization the project was built for. */
   company: string;
+  /** Listed first within its tab, ahead of newer entries. */
+  featured?: boolean;
   /** Categorization that determines which tab displays this project on the list page. */
   type: 'hobby' | 'opensource' | 'early-work';
   /** GitHub repository URL. Empty string if not publicly available. */

@@ -19,6 +19,7 @@ This is a personal portfolio website built with Next.js 14, TypeScript, and Tail
 2. Set required environment variables:
    - `RESEND_API_KEY` - API key from Resend for email functionality
    - `RECIPIENT_EMAIL` - Email address to receive contact form submissions
+   - `NEXT_PUBLIC_CONTACT_EMAIL` - Optional email shown on the contact and privacy pages
 
 ### Node Version
 Use the version specified in `.nvmrc`. Run `nvm use` if you have nvm installed.
@@ -107,7 +108,7 @@ All data follows the domain interfaces defined in `domains/`:
 - Comprehensive metadata in `app/layout.tsx` (OpenGraph, Twitter cards, etc.)
 - Sitemap at `app/sitemap.ts`
 - Robots.txt at `app/robots.ts`
-- Umami analytics integrated in root layout
+- Umami and PostHog start in `instrumentation-client.ts`, skipped for automated browsers. PostHog stays cookieless, without session recording, until the visitor accepts
 
 ## Component Patterns
 

@@ -68,6 +68,12 @@ const Footer: React.FC = () => {
             >
               Get in touch
             </Link>
+            <Link
+              href={ROUTES.PRIVACY}
+              className="text-sm text-muted-foreground hover:text-foreground hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
+            >
+              Privacy
+            </Link>
           </nav>
 
           {/* Copyright */}

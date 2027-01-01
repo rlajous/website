@@ -14,12 +14,12 @@ interface Tab {
 }
 
 const TABS: Tab[] = [
-  { key: "opensource", title: "Open Source", projects: opensource },
   { key: "hobby", title: "Side Projects", projects: hobby },
+  { key: "opensource", title: "Open Source", projects: opensource },
   { key: "early-work", title: "Early Work", projects: earlyWork },
 ];
 
-const DEFAULT_TAB = "opensource";
+const DEFAULT_TAB = "hobby";
 
 /**
  * Projects list page. Server component so every tab's cards are in the initial

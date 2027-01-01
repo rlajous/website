@@ -7,7 +7,7 @@ import ProjectCard from "../ProjectCard";
  * Props for the {@link ProjectsTab} component.
  */
 interface ProjectsTabProps {
-  /** Array of projects to display; sorted by year (newest first) internally. */
+  /** Array of projects to display; sorted internally: featured first, then by year (newest first). */
   projects: Project[];
   /** Whether this tab is visible on first render, so its first banner loads eagerly as the LCP image. */
   priority?: boolean;
@@ -26,6 +26,7 @@ const ProjectsTab: React.FC<ProjectsTabProps> = ({ projects, priority = false })
       {[...projects]
         .sort(
           (a, b) =>
+            Number(b.featured ?? false) - Number(a.featured ?? false) ||
             parseInt(b.period.split("-")[0]) - parseInt(a.period.split("-")[0])
         )
         .map((project, index) => (

@@ -16,6 +16,7 @@ export const ROUTES = {
   CONTACT: "/contact",
   EDUCATION: "/education",
   TALKS: "/talks",
+  PRIVACY: "/privacy",
 };
 
 /**

@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import posthog from "posthog-js";
 import { Button } from "@/components/ui/button";
+import { ROUTES } from "@/constants/routes";
 
 /**
- * Cookie consent for PostHog analytics. Accept turns on cookies and session replay.
- * Reject keeps counting visits without cookies or replays (PostHog `cookieless_mode: "on_reject"`).
+ * Cookie consent for PostHog analytics. Visits are counted without cookies before any choice.
+ * Accept turns on cookies and session replay; Reject keeps the cookieless count. Kept short so
+ * it does not cover the home page buttons on small phones.
  * The choice is stored by PostHog itself and shared with the demo subdomains.
  * Hidden when analytics are not running (localhost, ?notrack=1) or the choice was already made.
  */
@@ -34,18 +37,19 @@ export default function ConsentBanner() {
     <div
       role="dialog"
       aria-label="Analytics consent"
-      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-md rounded-lg border bg-background p-4 shadow-lg sm:left-4 sm:right-auto sm:mx-0"
+      className="fixed bottom-2 left-2 right-2 z-50 mx-auto max-w-md rounded-lg border bg-background p-3 shadow-lg sm:bottom-4 sm:left-4 sm:right-auto sm:mx-0 sm:max-w-xs"
     >
-      <p className="text-sm text-muted-foreground">
-        I use PostHog to see how people use this site and its demos: pages, clicks and session
-        recordings. Accepting lets it use cookies and record sessions. Rejecting still counts the
-        visit, without cookies or recordings.
+      <p className="text-xs text-muted-foreground">
+        Visits are counted without cookies. Accept to also allow cookies and session recording.{" "}
+        <Link href={ROUTES.PRIVACY} className="underline underline-offset-2 hover:text-foreground">
+          Privacy
+        </Link>
       </p>
-      <div className="mt-3 flex gap-2">
-        <Button size="sm" onClick={() => choose(true)}>
+      <div className="mt-2 flex gap-2">
+        <Button size="sm" className="h-8" onClick={() => choose(true)}>
           Accept
         </Button>
-        <Button size="sm" variant="outline" onClick={() => choose(false)}>
+        <Button size="sm" variant="outline" className="h-8" onClick={() => choose(false)}>
           Reject
         </Button>
       </div>
