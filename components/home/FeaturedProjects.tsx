@@ -9,7 +9,7 @@ import { blurDataURL } from "@/lib/utils";
 /** Projects shown on the home page; the first one gets the large card. */
 const SLUGS = ["leyendas-pombero", "webacy-sdk", "cinema-ticketing-concept"];
 
-/** Featured work on the home page: Leyendas with a link to play it, plus two smaller cards. */
+/** Featured work on the home page: the game with a link to play it, plus two smaller cards. */
 export default function FeaturedProjects() {
   const [main, ...others] = SLUGS.map((slug) =>
     [...hobby, ...opensource].find((project) => project.slug === slug)
@@ -27,7 +27,7 @@ export default function FeaturedProjects() {
       </div>
 
       <article className="mt-4 overflow-hidden rounded-lg border bg-card text-card-foreground">
-        <a href={main.website} data-umami-event="Home Play Leyendas" aria-label={`Play ${main.name}`}>
+        <a href={main.website} data-umami-event="Home Play Julepe" aria-label={`Play ${main.name}`}>
           <Image
             src={`/assets${main.banner}`}
             alt={`${main.name}, a pixel-art adventure game`}
@@ -44,7 +44,7 @@ export default function FeaturedProjects() {
           <p className="mt-1 text-sm text-muted-foreground">{main.description}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Button asChild size="sm">
-              <a href={main.website} data-umami-event="Home Play Leyendas">
+              <a href={main.website} data-umami-event="Home Play Julepe">
                 Play the game
               </a>
             </Button>
